@@ -1292,7 +1292,7 @@ const App = () => {
           position: relative;
           overflow: hidden;
 
-          background-image: url('https://img5.pic.in.th/file/secure-sv1/Middleground4x.png'), url('https://img2.pic.in.th/Background4x.png');
+          background-image: url('https://img5.pic.in.th/file/secure-sv1/Middle-Eng288x.png'), url('https://img2.pic.in.th/BG-Eng_1288x.png');
           background-position: left bottom, center center;
           background-size: 100% auto, cover;
           background-repeat: no-repeat;
@@ -1795,7 +1795,7 @@ const App = () => {
         <div className="image-modal-overlay" onClick={() => setShowHowToPlay(false)}>
           <div className="image-modal-content" onClick={e => setShowHowToPlay(false)}>
             <img 
-            src="https://img2.pic.in.th/7d498bd1855f0119a283ca2ac5b1e72f.png"  
+              src="https://img2.pic.in.th/7d498bd1855f0119a283ca2ac5b1e72f.png"  
             className="how-to-image"
             />
             </div>
