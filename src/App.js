@@ -5,6 +5,7 @@ const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
+
 // Helper function to calculate asset change based on a given level
 const getAssetChangeByLevel = (assetType, level) => {
   // Determine the sign of the change from the level variable
@@ -42,6 +43,31 @@ const getAssetChangeByLevel = (assetType, level) => {
   return sign * getRandomInt(min, max);
 };
 
+const labelMap = {
+  // Assets
+  'ทองคำ': 'Gold',
+  'ที่ดิน': 'Land',
+  'คริปโต': 'Crypto',
+  // Businesses
+  'ร้านอาหาร': 'Restaurant',
+  'ร้านธัญพืช': 'Grain Store',
+  'บริการส่งพัสดุ': 'Delivery Service',
+  'คริปโต': 'Crypto',
+  // ธุรกิจ (Businesses)
+  'ร้านอาหาร': 'Restaurant',
+  'ร้านธัญพืช': 'Grain Store',
+  'บริการส่งพัสดุ': 'Delivery Service',
+  // หุ้น (Stocks - ถ้าต้องการเปลี่ยนชื่อโชว์)
+  'stockA': 'Stock A',
+  'stockB': 'Stock B',
+  'stockC': 'Stock C',
+  'stockD': 'Stock D',
+  'stockE': 'Stock E',
+  'stockF': 'Stock F',
+  'stockG': 'Stock G',
+
+};
+
 const App = () => {
   const [year, setYear] = useState(0);
   const [stage, setStage] = useState('initial'); // 'initial', 'scenario', 'result', 'end'
@@ -63,7 +89,7 @@ const App = () => {
   });
   const [businesses, setBusinesses] = useState({
     'ร้านอาหาร': { value: 3, change: 0 },
-    'ร้านวัตถุดิบ': { value: 3, change: 0 },
+    'ร้านธัญพืช': { value: 3, change: 0 },
     'บริการส่งพัสดุ': { value: 3, change: 0 },
   });
   const [stocks, setStocks] = useState({
@@ -90,806 +116,806 @@ const App = () => {
   }, [showWelcomePopup]);
 
   const allScenarios = [
-     {
-      text: 'A major global financial crisis causes large banks to fail, financial markets to halt, and widespread job losses. This results in an immediate loss of public confidence.',
+    {
+      text: 'The global economy faces a massive crisis. Major banks are collapsing, financial markets are paralyzed, and unemployment is skyrocketing worldwide. Investor confidence has vanished in an instant.',
       results: {
-        description: 'The stock market and cryptocurrency prices plummet, and land values drop significantly. Restaurants, raw material suppliers, and parcel delivery services are severely affected, while gold prices rise as a safe-haven asset.',
+        description: 'Stock and Crypto markets plummet. Land values drop significantly. Restaurants, grain stores, and delivery services are hit hard. Gold prices surge as it becomes the ultimate "Safe Haven".',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 3, description: 'เป็นสินทรัพย์ปลอดภัยที่ผู้คนแสวงหาเมื่อตลาดมีความเสี่ยงสูงและค่าเงินไม่มั่นคง' },
-          { assetName: 'ที่ดิน', changeLevel: -5, description: 'เศรษฐกิจหยุดชะงัก การซื้อขายอสังหาริมทรัพย์หยุดชะงัก และมีหนี้เสียจากสินเชื่อธนาคาร' },
-          { assetName: 'คริปโต', changeLevel: -5, description: 'ขาดความเชื่อมั่นของนักลงทุนอย่างรุนแรงและถูกมองว่าเป็นสินทรัพย์ที่มีความเสี่ยงสูงมาก' },
-          { assetName: 'ร้านอาหาร', change: -5, description: 'กำลังซื้อของผู้บริโภคลดลงอย่างมาก และผู้คนประหยัดการใช้จ่ายในชีวิตประจำวัน' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'ยอดขายลดลง เนื่องจากกำลังซื้อที่หดตัว แต่ยังคงเป็นสิ่งจำเป็นในชีวิตประจำวัน' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'การค้าขายลดลง และธุรกิจชะลอตัว ทำให้ปริมาณการจัดส่งลดลง' },
-          { assetName: 'stockA', change: -5, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงจากความเชื่อมั่นที่หายไปและการหยุดชะงักของภาคธุรกิจ' },
-          { assetName: 'stockB', change: -5, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงจากความเชื่อมั่นที่หายไปและการหยุดชะงักของภาคธุรกิจ' },
-          { assetName: 'stockC', change: -5, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงจากความเชื่อมั่นที่หายไปและการหยุดชะงักของภาคธุรกิจ' },
-          { assetName: 'stockD', change: -5, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงจากความเชื่อมั่นที่หายไปและการหยุดชะงักของภาคธุรกิจ' },
-          { assetName: 'stockE', change: -5, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงจากความเชื่อมั่นที่หายไปและการหยุดชะงักของภาคธุรกิจ' },
-          { assetName: 'stockF', change: -5, description: 'หุ้นเทคโนโลยีเป็น สินทรัพย์เสี่ยงสูง การลงทุนและความต้องการสินค้าฟุ่มเฟือย/บริการที่มักไม่จำเป็นลดลงอย่างมากเมื่อ ความเชื่อมั่นทางเศรษฐกิจหายไป' },
-          { assetName: 'stockG', change: 4, description: 'ทองคำ เป็น สินทรัพย์ปลอดภัย ที่ถูกแสวงหาเมื่อตลาดมีความเสี่ยงสูง Gold Futures ซึ่งเป็นสัญญาซื้อขายทองคำล่วงหน้า จะได้รับอานิสงส์จากการ เก็งกำไรและความต้องการที่เพิ่มขึ้นอย่างรวดเร็ว ในภาวะวิกฤต' },
+          { assetName: 'ทองคำ', changeLevel: 3, description: 'Gold acts as a safe-haven asset that people flock to when markets are high-risk and currencies are unstable.' },
+          { assetName: 'ที่ดิน', changeLevel: -5, description: 'Economic stagnation halts real estate transactions, leading to non-performing loans (NPLs) and market crashes.' },
+          { assetName: 'คริปโต', changeLevel: -5, description: 'Severe loss of investor confidence; Crypto is viewed as an extremely high-risk asset during a crisis.' },
+          { assetName: 'ร้านอาหาร', change: -5, description: 'Consumer purchasing power drops drastically as people cut back on daily spending.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Sales decrease due to shrinking purchasing power, though it remains a daily necessity.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Trade slows down significantly, leading to a sharp decline in delivery volumes.' },
+          { assetName: 'stockA', change: -5, description: 'All stock prices collapse due to vanishing confidence and business disruptions.' },
+          { assetName: 'stockB', change: -5, description: 'All stock prices collapse due to vanishing confidence and business disruptions.' },
+          { assetName: 'stockC', change: -5, description: 'All stock prices collapse due to vanishing confidence and business disruptions.' },
+          { assetName: 'stockD', change: -5, description: 'All stock prices collapse due to vanishing confidence and business disruptions.' },
+          { assetName: 'stockE', change: -5, description: 'All stock prices collapse due to vanishing confidence and business disruptions.' },
+          { assetName: 'stockF', change: -5, description: 'Tech stocks are high-risk; investment and demand for non-essential services drop sharply when economic confidence disappears.' },
+          { assetName: 'stockG', change: 4, description: 'Gold is a safe-haven asset. Gold Futures benefit from rapid speculation and increased demand during crisis periods.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/jjfjFx8n/1.png",
       sentiment: -1,
     },
-    {
-      text: 'ราคาน้ำมันดิบพุ่งสูงขึ้นอย่างมหาศาล ค่าขนส่งและค่าผลิตสินค้าเพิ่มขึ้นตาม ทำให้ราคาสินค้าทุกชนิดแพงขึ้นอย่างมาก ส่งผลให้กำลังซื้อของผู้คนลดลง',
+   {
+      text: 'Crude oil prices skyrocket, leading to a massive increase in transportation and production costs. This drives up the price of all goods, significantly reducing consumer purchasing power.',
       results: {
-        description: 'ภาวะเงินเฟ้อสูงขึ้น ต้นทุนทุกอย่างแพงขึ้น ร้านอาหาร, วัตถุดิบ, และบริการส่งพัสดุ ได้รับผลกระทบหุ้นโดยรวม มีราคาลดลงทองคำ มีราคาสูงขึ้น',
+        description: 'High inflation occurs as operational costs soar. Restaurants, grain stores, and delivery services are hit hard. Overall stocks decline while Gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'เป็นสินทรัพย์ป้องกันเงินเฟ้อ เมื่อต้นทุนสินค้าและบริการโดยรวมสูงขึ้น' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ผู้คนไม่กล้าลงทุนหรือซื้อขายเนื่องจากอัตราดอกเบี้ยสูงและเศรษฐกิจไม่ดี' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ยังไม่มีบทบาทสำคัญ ในฐานะสินทรัพย์หลบภัยจากเงินเฟ้อในยุคนั้น' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'ต้นทุนวัตถุดิบและค่าขนส่งสูงขึ้น รวมถึงกำลังซื้อของผู้บริโภคที่ลดลง' },
-          { assetName: 'ร้านวัตถุดิบ', change: -3, description: 'ต้นทุนค่าขนส่งและการผลิตสูงขึ้นทำให้กำไรลดลง' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'ต้นทุนค่าน้ำมันพุ่งสูงทำให้ค่าขนส่งแพงขึ้นและกำไรลดลง' },
-          { assetName: 'stockA', change: -4, description: 'ต้นทุนการผลิตสูงขึ้น และกำลังซื้อของผู้บริโภคลดลง' },
-          { assetName: 'stockB', change: -4, description: 'ต้นทุนการผลิตสูงขึ้น และกำลังซื้อของผู้บริโภคลดลง' },
-          { assetName: 'stockC', change: 0, description: ' เป็นหุ้นกลุ่มน้ำมันและพลังงานอาจได้รับประโยชน์เล็กน้อยจากราคาน้ำมันที่สูงขึ้น' },
-          { assetName: 'stockD', change: -4, description: 'ต้นทุนการดำเนินงานสูงขึ้น จากราคาน้ำมันที่เพิ่มขึ้น' },
-          { assetName: 'stockE', change: 0, description: 'เป็นหุ้นกลุ่มสาธารณูปโภคที่อาจได้รับผลกระทบไม่มากนัก เนื่องจากมีการควบคุมราคา' },
-          { assetName: 'stockF', change: -4, description: 'ต้นทุนการผลิตและขนส่งที่สูงขึ้นกระทบต่อ กำไรของบริษัทเทคโนโลยี นอกจากนี้ กำลังซื้อผู้บริโภคที่ลดลงย่อมส่งผลลบต่อยอดขายโดยรวม' },
-          { assetName: 'stockG', change: 4, description: 'ในภาวะ เงินเฟ้อสูง และ ความไม่แน่นอนทางเศรษฐกิจ ทองคำมักถูกมองเป็นที่หลบภัย Gold Futures จะสะท้อนความต้องการนี้และอาจมีการเก็งกำไรเพิ่มขึ้น' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Acts as an inflation hedge when the overall cost of goods and services rises.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Investors hesitate due to high interest rates and a poor economic outlook.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'Has not yet established a major role as a safe-haven asset against inflation in this era.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Higher raw material and transport costs combine with reduced consumer purchasing power.' },
+          { assetName: 'ร้านธัญพืช', change: -3, description: 'Increased production and shipping costs lead to shrinking profit margins.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Surging fuel costs make delivery expensive, leading to lower profits.' },
+          { assetName: 'stockA', change: -4, description: 'Rising production costs and weakening consumer demand hurt profitability.' },
+          { assetName: 'stockB', change: -4, description: 'Rising production costs and weakening consumer demand hurt profitability.' },
+          { assetName: 'stockC', change: 0, description: 'Oil and energy stocks may slightly benefit from higher crude oil prices.' },
+          { assetName: 'stockD', change: -4, description: 'Operational costs increase significantly due to high fuel prices.' },
+          { assetName: 'stockE', change: 0, description: 'Utility stocks are less affected due to price controls and stable demand.' },
+          { assetName: 'stockF', change: -4, description: 'Higher costs and lower purchasing power impact tech company margins and overall sales.' },
+          { assetName: 'stockG', change: 4, description: 'In high inflation, Gold is seen as a sanctuary; Gold Futures reflect this demand and speculation.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/vB8p6X68/2.png",
       sentiment: -1,
     },
     {
-      text: 'หายนะจากธรรมชาติเกิดขึ้น เช่น แผ่นดินไหว สึนามิ หรือพายุร้ายพัดถล่มพื้นที่สำคัญ โครงสร้างพื้นฐานเสียหายอย่างหนัก การผลิตหยุดชะงัก ผู้คนได้รับความเดือดร้อนแสนสาหัส',
+      text: 'A massive natural disaster occurs, such as a major earthquake, tsunami, or powerful storm hitting key areas. Infrastructure is heavily damaged, production halts, and people suffer severe hardships.',
       results: {
-        description: 'ที่ดิน และ อสังหาริมทรัพย์ได้รับความเสียหาย ร้านอาหาร และ ร้านวัตถุดิบหยุดชะงัก บริการส่งพัสดุ ได้รับผลกระทบทองคำ มีราคาสูงขึ้น คริปโตเคอร์เรนซี มีความผันผวนสูง',
+        description: 'Land and real estate are damaged. Restaurants and grain stores are disrupted. Delivery services are hit. Gold prices rise, while Cryptocurrency becomes highly volatile.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'เป็นที่หลบภัย ในช่วงวิกฤตและสถานการณ์ที่ไม่แน่นอนสูง' },
-          { assetName: 'ที่ดิน', changeLevel: -5, description: 'โครงสร้างพื้นฐานเสียหายอย่างรุนแรงมูลค่าของที่ดินในพื้นที่ประสบภัยลดลงอย่างมาก' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ตลาดขาดความเชื่อมั่นและขาดสภาพคล่องในการซื้อขาย' },
-          { assetName: 'ร้านอาหาร', change: -5, description: 'ลดลงอย่างมาก: ร้านค้าถูกทำลาย การขนส่งติดขัด และผู้คนไม่ออกมาจับจ่ายใช้สอย' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'ผลผลิตเสียหาย การขนส่งติดขัด และวัตถุดิบขาดแคลน' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'เส้นทางขนส่งเสียหาย และปริมาณสินค้าที่ต้องจัดส่งลดลง' },
-          { assetName: 'stockA', change: -1, description: 'ธุรกิจหยุดชะงักโครงสร้างพื้นฐานเสียหาย และเศรษฐกิจไม่มั่นคง' },
-          { assetName: 'stockB', change: -1, description: 'ธุรกิจหยุดชะงัก และอาจได้รับผลกระทบจากห่วงโซ่อุปทาน' },
-          { assetName: 'stockC', change: -1, description: 'ธุรกิจหยุดชะงักโครงสร้างพื้นฐานเสียหาย และเศรษฐกิจไม่มั่นคง' },
-          { assetName: 'stockD', change: -1, description: 'ธุรกิจประกันภัยได้รับผลกระทบอย่างหนัก ต้องชดเชยค่าสินไหมทดแทนจำนวนมาก' },
-          { assetName: 'stockE', change: -1, description: 'ธุรกิจส่วนใหญ่ได้รับผลกระทบ จากภัยพิบัติและความเชื่อมั่นที่ลดลง' },
-          { assetName: 'stockF', change: 0, description: 'ผลกระทบโดยตรงต่อหุ้นเทคโนโลยีมักไม่มากนัก เว้นแต่โครงสร้างพื้นฐานดิจิทัลจะเสียหายหนัก หรือ ปัญหาห่วงโซ่อุปทาน เกิดขึ้นในวงกว้าง' },
-          { assetName: 'stockG', change: 1, description: 'ในช่วง วิกฤตและความไม่แน่นอน ผู้คนมักหันหาทองคำเป็นสินทรัพย์ปลอดภัย Gold Futures ก็จะปรับตัวสูงขึ้นตามความต้องการที่เพิ่มขึ้นเพื่อป้องกันความเสี่ยง' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Serves as a safe haven during crises and periods of high uncertainty.' },
+          { assetName: 'ที่ดิน', changeLevel: -5, description: 'Severe infrastructure damage causes land values in affected areas to plummet.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'The market suffers from a lack of confidence and low liquidity.' },
+          { assetName: 'ร้านอาหาร', change: -5, description: 'Stores are destroyed, logistics are blocked, and people stop spending.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Crop damage, transport blockages, and raw material shortages occur.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Damaged transportation routes and a decrease in shippable goods.' },
+          { assetName: 'stockA', change: -1, description: 'Business disruption and infrastructure damage lead to economic instability.' },
+          { assetName: 'stockB', change: -1, description: 'Operations halt and supply chain issues arise from the disaster.' },
+          { assetName: 'stockC', change: -1, description: 'Business disruption and infrastructure damage lead to economic instability.' },
+          { assetName: 'stockD', change: -1, description: 'Insurance businesses are hit hard by massive claim payouts.' },
+          { assetName: 'stockE', change: -1, description: 'Most industries suffer from the disaster and declining consumer confidence.' },
+          { assetName: 'stockF', change: 0, description: 'Direct impact on tech is usually limited unless digital infrastructure or global supply chains are hit.' },
+          { assetName: 'stockG', change: 1, description: 'During crises, people turn to Gold; Gold Futures rise following the increased demand for risk hedging.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/QdJD9Fnb/3.png",
       sentiment: -1,
     },
     {
-      text: 'อัตราดอกเบี้ยพุ่งสูงขึ้นอย่างต่อเนื่อง ธนาคารกลางทั่วโลกปรับขึ้นอัตราดอกเบี้ยเพื่อสกัดภาวะเงินเฟ้อ ทำให้การกู้ยืมมีค่าใช้จ่ายสูงขึ้นมาก ผู้คนไม่กล้าลงทุนและไม่กล้าใช้จ่าย',
+      text: 'Interest rates continue to climb steadily as central banks worldwide hike rates to curb inflation. Borrowing becomes very expensive, making people hesitant to invest or spend.',
       results: {
-        description: 'การลงทุน ชะลอตัวลง หุ้นและคริปโตเคอร์เรนซี มีราคาลดลง การซื้อขายที่ดินยากขึ้น ร้านค้า มียอดขายลดลงทองคำ มีราคาสูงขึ้น',
+        description: 'Investment slows down. Stock and Crypto prices decrease. Real estate trading becomes difficult. Store sales drop, while Gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'เป็นที่หลบภัย ในยามที่สินทรัพย์เสี่ยงถูกเทขาย' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ต้นทุนการกู้ยืมสูงขึ้นมาก ทำให้ผู้คนไม่กล้าซื้อบ้าน/ที่ดิน และนักลงทุนชะลอการลงทุน' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'นักลงทุนโยกย้ายเงินลงทุน ไปยังสินทรัพย์ที่ให้ผลตอบแทนคงที่สูงกว่า' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'ผู้คนมีภาระหนี้เพิ่มขึ้นและกำลังซื้อลดลงจากการปรับขึ้นอัตราดอกเบี้ย' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'กำลังซื้อของผู้บริโภคลดลงและธุรกิจต้องแบกรับต้นทุนทางการเงินที่เพิ่มขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ไม่ได้รับผลกระทบโดยตรงจากอัตราดอกเบี้ย แต่ภาพรวมเศรษฐกิจไม่ดี' },
-          { assetName: 'stockA', change: -1, description: 'ธุรกิจมีต้นทุนทางการเงินเพิ่มขึ้น และนักลงทุนโยกย้ายเงินลงทุนไปหาผลตอบแทนคงที่' },
-          { assetName: 'stockB', change: -1, description: 'ธุรกิจมีต้นทุนทางการเงินเพิ่มขึ้น และนักลงทุนโยกย้ายเงินลงทุนไปหาผลตอบแทนคงที่' },
-          { assetName: 'stockC', change: -1, description: 'ธุรกิจมีต้นทุนทางการเงินเพิ่มขึ้น และนักลงทุนโยกย้ายเงินลงทุนไปหาผลตอบแทนคงที่' },
-          { assetName: 'stockD', change: -1, description: 'กลุ่มการเงินได้รับผลกระทบ จากความเสี่ยงหนี้เสียและการชะลอตัวทางเศรษฐกิจ' },
-          { assetName: 'stockE', change: -1, description: 'ธุรกิจมีต้นทุนทางการเงินเพิ่มขึ้น และนักลงทุนโยกย้ายเงินลงทุนไปหาผลตอบแทนคงที่' },
-          { assetName: 'stockF', change: -1, description: 'ต้นทุนทางการเงิน ของบริษัทเทคโนโลยี (ซึ่งมักต้องกู้ยืมเพื่อลงทุนใน R&D และการขยายตัว) สูงขึ้น นอกจากนี้ นักลงทุนมีทางเลือกใน ผลตอบแทนคงที่ ที่น่าสนใจกว่า ทำให้โยกเงินออกจากหุ้นเสี่ยง' },
-          { assetName: 'stockG', change: 1, description: 'ดอกเบี้ยที่สูงขึ้นมักเกิดจาก เงินเฟ้อสูง ทองคำเป็นที่พึ่งพาในการป้องกันเงินเฟ้อ Gold Futures จึงได้รับผลบวกจากการเก็งกำไรในสภาวะนี้' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Functions as a shelter when risky assets are being sold off.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'High borrowing costs discourage home/land purchases and slow down investors.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Investors move capital to assets with higher fixed returns (like bonds).' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Higher debt burdens and reduced purchasing power due to the rate hikes.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Lower consumer power and businesses facing higher financial costs.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'Not directly hit by rates, but the overall economic slowdown is a factor.' },
+          { assetName: 'stockA', change: -1, description: 'Higher financial costs for businesses; investors shift to fixed-income assets.' },
+          { assetName: 'stockB', change: -1, description: 'Higher financial costs for businesses; investors shift to fixed-income assets.' },
+          { assetName: 'stockC', change: -1, description: 'Higher financial costs for businesses; investors shift to fixed-income assets.' },
+          { assetName: 'stockD', change: -1, description: 'The financial sector is hit by bad debt risks and economic stagnation.' },
+          { assetName: 'stockE', change: -1, description: 'Businesses face higher interest expenses and reduced investor interest.' },
+          { assetName: 'stockF', change: -1, description: 'Tech companies (often reliant on R&D loans) face higher costs; investors choose safer fixed-income options.' },
+          { assetName: 'stockG', change: 1, description: 'High rates often stem from inflation; Gold is a hedge, and Gold Futures benefit from speculation.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/0N5sp9Tq/4.png",
       sentiment: -1,
     },
     {
-      text: 'แหล่งพลังงานสะอาดขนาดใหญ่ถูกค้นพบ ต้นทุนพลังงานลดลงอย่างมาก ซึ่งจะเปลี่ยนแปลงโฉมหน้าอุตสาหกรรมพลังงานทั่วโลก',
+      text: 'A massive new clean energy source is discovered. Energy costs drop significantly, reshaping the energy industry and manufacturing worldwide.',
       results: {
-        description: 'ต้นทุนการผลิต ลดลง ร้านอาหาร, วัตถุดิบ, และบริการส่งพัสดุ ได้รับประโยชน์หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้นทองคำ มีราคาลดลง',
+        description: 'Production costs decrease. Restaurants, grain stores, and delivery services benefit. Related stocks rise, while Gold prices fall.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: -4, description: 'ความเสี่ยงทางเศรษฐกิจลดลง เมื่อมีพลังงานที่ถูกลง ผู้คนจะหันไปลงทุนในสินทรัพย์เสี่ยงมากขึ้น' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ต้นทุนการดำเนินงานลดลง และเศรษฐกิจโดยรวมดีขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ต้นทุนค่าพลังงานและค่าขนส่งลดลง ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ต้นทุนค่าพลังงานและค่าขนส่งลดลง ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'ต้นทุนค่าพลังงานและค่าขนส่งลดลง ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'ต้นทุนค่าน้ำมันและพลังงานลดลง ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นกลุ่มเทคโนโลยีอาจได้รับอานิสงส์จากต้นทุนพลังงานที่ถูกลง' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นกลุ่มอุตสาหกรรมการผลิต ได้รับประโยชน์จากต้นทุนพลังงานที่ถูกลง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มพลังงานหมุนเวียน/พลังงานสะอาดได้รับประโยชน์โดยตรงจากการค้นพบ' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงินได้รับประโยชน์จากเศรษฐกิจที่เติบโต' },
-          { assetName: 'stockE', change: 1, description: 'หุ้นกลุ่มพลังงาน ที่สามารถปรับตัวได้จะได้รับประโยชน์' },
-          { assetName: 'stockF', change: 1, description: 'การลดลงของต้นทุนพลังงานอาจช่วย ลดค่าใช้จ่ายในการดำเนินงาน ของบริษัทเทคโนโลยี แต่ผลกระทบโดยตรงมักไม่เด่นชัดเท่ากลุ่มพลังงาน' },
-          { assetName: 'stockG', change: -1, description: 'การค้นพบแหล่งพลังงานสะอาดใหม่ ลดความต้องการทองคำ ในฐานะที่หลบภัยจากความผันผวนของพลังงานฟอสซิล และอาจเป็นการบ่งชี้ถึง เศรษฐกิจที่มั่นคงขึ้น ในอนาคต ทำให้ความน่าสนใจของ Gold Futures ลดลงอย่างมาก' },
+          { assetName: 'ทองคำ', changeLevel: -4, description: 'Economic risk decreases with cheaper energy; people shift back to risky assets.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Operational costs fall and the overall economy improves.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Lower energy and transport costs lead to higher profitability.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Lower energy and transport costs lead to higher profitability.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Lower energy and transport costs lead to higher profitability.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Reduced fuel and energy expenses boost overall profit margins.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks benefit from significantly lower energy and operational costs.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing industries gain immensely from cheaper power.' },
+          { assetName: 'stockC', change: 1, description: 'Renewable and clean energy stocks benefit directly from this discovery.' },
+          { assetName: 'stockD', change: 1, description: 'The financial sector benefits from a growing and more efficient economy.' },
+          { assetName: 'stockE', change: 1, description: 'Energy companies that successfully pivot will see growth.' },
+          { assetName: 'stockF', change: 1, description: 'Lower energy costs reduce operational expenses for tech companies.' },
+          { assetName: 'stockG', change: -1, description: 'Clean energy reduces Gold demand as a hedge; the economy appears more stable for the future.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/jqPFdG16/5.png",
       sentiment: 1,
     },
     {
-      text: 'โลกเปิดประตูการค้า ประเทศต่างๆ ร่วมมือกันทำข้อตกลงการค้าครั้งใหญ่ ลดกำแพงภาษี ทำให้การซื้อขายระหว่างประเทศคึกคักอย่างมาก',
+      text: 'The world opens its doors to trade. Nations cooperate on a massive trade agreement, lowering tariffs and boosting international commerce.',
       results: {
-        description: 'การค้าโลก เฟื่องฟู ร้านวัตถุดิบและบริการส่งพัสดุ ได้รับประโยชน์หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้นที่ดิน มีมูลค่าเพิ่มขึ้น ทองคำ มีราคาลดลง',
+        description: 'Global trade flourishes. Grain stores and delivery services benefit. Related stocks rise, land value increases, and Gold prices fall.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: -4, description: 'ความไม่แน่นอนทางการค้าลดลง ทำให้ทองคำถูกมองข้ามน้อยลง' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'การขยายตัวทางเศรษฐกิจ และการลงทุนที่เพิ่มขึ้น ทำให้มูลค่าที่ดินเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ตลาดโดยรวมคึกคักและการลงทุนเพิ่มขึ้น' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'การค้าขายดีขึ้นผู้คนมีกำลังซื้อเพิ่มขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 3, description: 'การค้าขายง่ายขึ้นวัตถุดิบหลากหลายขึ้น และต้นทุนลดลง' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'ปริมาณการขนส่งเพิ่มขึ้นอย่างมาก จากการค้าระหว่างประเทศที่คึกคัก' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นกลุ่มเทคโนโลยีได้รับประโยชน์จากการขยายตลาดและการเข้าถึงวัตถุดิบ' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นกลุ่มการผลิต ได้รับประโยชน์จากการเข้าถึงตลาดใหม่และต้นทุนที่ลดลง' },
-          { assetName: 'stockC', change: 1, description: 'หุ้นกลุ่มอุตสาหกรรมได้รับประโยชน์จากการขยายตลาด' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงินได้รับประโยชน์จากการค้าขายที่เพิ่มขึ้น' },
-          { assetName: 'stockE', change: 1, description: 'หุ้นบริษัทส่งออก/นำเข้า ได้รับประโยชน์โดยตรงจากการลดภาษีและกำแพงการค้า' },
-          { assetName: 'stockF', change: 1, description: 'การค้าที่เฟื่องฟูอาจ เพิ่มโอกาสในการขยายตลาด และ ลดต้นทุน บางส่วนสำหรับบริษัทเทคโนโลยี แต่ไม่ใช่ผลกระทบโดยตรงต่อการดำเนินธุรกิจหลัก' },
-          { assetName: 'stockG', change: -1, description: 'การค้าโลกที่เฟื่องฟู และ ความมั่นคงทางเศรษฐกิจ ทำให้ความจำเป็นในการถือทองคำเป็นสินทรัพย์ปลอดภัยลดลงอย่างมาก นักลงทุนโยกย้ายเงินไปหาสินทรัพย์ที่ให้ผลตอบแทนสูงกว่าในภาวะเศรษฐกิจดี' },
+          { assetName: 'ทองคำ', changeLevel: -4, description: 'Trade uncertainty decreases, causing investors to shift away from safe-haven assets.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Economic expansion and increased investment boost land values.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'The overall market is buoyant and investment levels rise.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Trading improves and people have more purchasing power.' },
+          { assetName: 'ร้านธัญพืช', change: 3, description: 'Trading becomes easier, ingredients are diverse, and costs are lower.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Delivery volumes surge due to active international trade.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks benefit from market expansion and better access to resources.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing benefits from new markets and reduced material costs.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial stocks gain from market expansion and free trade.' },
+          { assetName: 'stockD', change: 1, description: 'The financial sector grows due to increased transaction volumes.' },
+          { assetName: 'stockE', change: 1, description: 'Import/Export companies benefit directly from tariff reductions.' },
+          { assetName: 'stockF', change: 1, description: 'Flourishing trade increases market opportunities for tech services.' },
+          { assetName: 'stockG', change: -1, description: 'Global stability makes Gold less necessary; investors move to high-growth assets.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/HksZzjk3/6.png",
       sentiment: 1,
     },
     {
-      text: 'โลกเผชิญหน้ากับเชื้อโรคร้ายสายพันธุ์ใหม่ที่แพร่กระจายอย่างรวดเร็ว ผู้คนหวาดกลัว การเดินทางถูกจำกัด กิจกรรมทางเศรษฐกิจหยุดชะงัก',
+      text: 'A new viral outbreak spreads rapidly across the globe. Fear takes hold, travel is restricted, and economic activities come to a standstill.',
       results: {
-        description: 'การเดินทาง หยุดชะงัก ร้านอาหาร ทรุดหนัก ธุรกิจวัตถุดิบและที่ดิน ได้รับผลกระทบ บริการส่งพัสดุ มีปริมาณเพิ่มขึ้น ทองคำ มีราคาสูงขึ้นหุ้น มีราคาลดลง',
+        description: 'Travel halts. Restaurants collapse. Grain and land are hit. Delivery volumes increase, Gold prices rise, and stock prices fall.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 3, description: 'ความไม่แน่นอนและความหวาดกลัว ทำให้ผู้คนหาที่พักพิงในสินทรัพย์ปลอดภัย' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'การเดินทางลดลงธุรกิจหยุดชะงัก ที่ดินเชิงพาณิชย์และที่ดินในแหล่งท่องเที่ยวได้รับผลกระทบ' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นของนักลงทุนและถูกมองว่าเป็นสินทรัพย์ที่มีความเสี่ยงสูงในยามวิกฤต' },
-          { assetName: 'ร้านอาหาร', change: -5, description: 'ผู้คนกักตัวอยู่บ้าน ร้านค้าปิดทำการ และการเดินทางหยุดชะงัก' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'ห่วงโซ่อุปทานหยุดชะงัก และกำลังซื้อลดลง' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'ผู้คนหันมาสั่งซื้อสินค้าออนไลน์มากขึ้น ทำให้บริการส่งพัสดุเป็นที่ต้องการ' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นกลุ่มท่องเที่ยวและบันเทิง ได้รับผลกระทบโดยตรงและรุนแรงที่สุด' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นกลุ่มค้าปลีกและการผลิตได้รับผลกระทบจากกำลังซื้อที่ลดลงและการปิดเมือง' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นโรงพยาบาลและยาอาจมีราคาสูงขึ้นได้ แต่ภาพรวมเศรษฐกิจตกต่ำอย่างรุนแรง' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มการเงินได้รับผลกระทบจากความเสี่ยงด้านสินเชื่อ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นหลากหลายอุตสาหกรรมได้รับผลกระทบจากเศรษฐกิจที่หยุดชะงัก' },
-          { assetName: 'stockF', change: -1, description: 'แม้เทคโนโลยีจะช่วยในการทำงาน Work From Home แต่ภาพรวม กำลังซื้อของผู้บริโภคที่ลดลง และ กิจกรรมทางเศรษฐกิจที่หยุดชะงัก ส่งผลกระทบต่อยอดขายและบริการของบริษัทเทคโนโลยี' },
-          { assetName: 'stockG', change: 1, description: 'ความไม่แน่นอนและภาวะเศรษฐกิจถดถอย จากโรคระบาด ทำให้ทองคำเป็นสินทรัพย์ปลอดภัยที่ถูกเลือก เพื่อหลีกเลี่ยงความเสี่ยงจากตลาดหุ้น Gold Futures จึงปรับตัวสูงขึ้นจากการเก็' },
+          { assetName: 'ทองคำ', changeLevel: 3, description: 'Uncertainty and fear drive people to seek shelter in safe-haven assets.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Reduced travel and business shutdowns hit commercial and tourism land.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Lack of investor confidence; viewed as too risky during a crisis.' },
+          { assetName: 'ร้านอาหาร', change: -5, description: 'Quarantines, lockdowns, and travel restrictions cause sales to collapse.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Supply chain disruptions and shrinking consumer purchasing power.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'People shift to online ordering, making delivery services highly demanded.' },
+          { assetName: 'stockA', change: -1, description: 'Tourism and entertainment stocks are directly and severely affected.' },
+          { assetName: 'stockB', change: -1, description: 'Retail and manufacturing suffer from lockdowns and lower demand.' },
+          { assetName: 'stockC', change: -1, description: 'Hospital and pharma might rise, but the overall economic depression is severe.' },
+          { assetName: 'stockD', change: -1, description: 'The financial sector is hit by credit risks and loan defaults.' },
+          { assetName: 'stockE', change: -1, description: 'Various industries suffer due to halted economic activities.' },
+          { assetName: 'stockF', change: -1, description: 'Despite remote work trends, overall consumer activity and business demand decline.' },
+          { assetName: 'stockG', change: 1, description: 'Pandemic-driven recession makes Gold the preferred choice to avoid market risks.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/kg1jp9VC/7.png",
       sentiment: -1,
     },
     {
-      text: 'นวัตกรรมชีวภาพล้ำสมัยเกิดขึ้น รักษาโรคร้ายได้ ผลผลิตทางการเกษตรดีขึ้น ชีวิตของผู้คนเปลี่ยนแปลงไปตลอดกาล',
+      text: 'Breakthrough biotechnology innovations emerge, offering cures for deadly diseases and drastically improving agricultural yields. People\'s lives are changed forever.',
       results: {
-        description: 'หุ้นกลุ่มเทคโนโลยีชีวภาพและยา มีราคาสูงขึ้นอย่างมาก ร้านวัตถุดิบ ได้รับประโยชน์ ที่ดินเพื่อการวิจัยมีมูลค่าเพิ่มขึ้น สินทรัพย์อื่น คงที่',
+        description: 'Biotech and pharmaceutical stocks surge. Grain stores benefit from better yields. Research-related land value increases, while other assets remain stable.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับศูนย์วิจัยและผลิตยา หรือพื้นที่เกษตรกรรมอัจฉริยะจะมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความก้าวหน้าทางเทคโนโลยีโดยรวมอาจส่งผลดีต่อตลาด' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีอาหารเพื่อสุขภาพรูปแบบใหม่ ๆ เกิดขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'ผลผลิตทางการเกษตรดีขึ้นต้นทุนลดลง วัตถุดิบมีคุณภาพดีขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีสินค้าชีวภาพที่ต้องจัดส่งเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีชีวภาพ ได้รับประโยชน์โดยตรงจากการค้นพบ' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มเภสัชกรรมและการแพทย์ ได้รับประโยชน์โดยตรงจากการค้นพบ' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มเกษตรกรรมและอาหาร ได้รับประโยชน์จากผลผลิตที่ดีขึ้น' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจเทคโนโลยีชีวภาพ' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มสุขภาพและบริการทางการแพทย์ ที่อาจขยายตัว' },
-          { assetName: 'stockF', change: 1, description: 'การพัฒนาชีวภาพเกี่ยวข้องกับ R&D และนวัตกรรม ซึ่งเป็นแกนหลักของหุ้นเทคโนโลยี โดยเฉพาะกลุ่ม BioTech ที่จะได้รับประโยชน์โดยตรง' },
-          { assetName: 'stockG', change: 0, description: 'ไม่มีผลกระทบโดยตรงต่อทองคำ เนื่องจากเป็น ปัจจัยเฉพาะภาคอุตสาหกรรม ไม่ได้สร้างความไม่มั่นคงทางเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for research centers, pharmaceutical plants, or smart agriculture sees increased value.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Overall technological advancement can positively influence market sentiment.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact unless new health-focused food trends emerge.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Improved agricultural yields lower costs and provide higher-quality ingredients.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'No direct impact unless there is an increase in biological product shipments.' },
+          { assetName: 'stockA', change: 1, description: 'Biotechnology stocks benefit directly from the major scientific discovery.' },
+          { assetName: 'stockB', change: 1, description: 'Pharmaceutical and medical stocks benefit directly from clinical breakthroughs.' },
+          { assetName: 'stockC', change: 1, description: 'Agriculture and food stocks benefit from enhanced production efficiency.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in biotech ventures see portfolio growth.' },
+          { assetName: 'stockE', change: 1, description: 'Health and medical service stocks expand with new treatment options.' },
+          { assetName: 'stockF', change: 1, description: 'BioTech innovation is core to R&D; tech firms in this space benefit directly.' },
+          { assetName: 'stockG', change: 0, description: 'No direct impact on gold as this is an industry-specific positive advancement.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/sXp4sR2v/8.png",
       sentiment: 1,
     },
     {
-      text: 'ธรรมชาติเกิดความพิโรธ คลื่นความร้อน น้ำท่วม และพายุพัดถล่มบ่อยขึ้น สร้างความเสียหายใหญ่หลวงต่อเมืองและพื้นที่เพาะปลูก ส่งผลกระทบต่อเศรษฐกิจโลก',
+      text: 'Nature\'s wrath strikes as heatwaves, floods, and severe storms become more frequent. Significant damage occurs to cities and farmland, impacting the global economy.',
       results: {
-        description: 'พืชผลทางการเกษตร ได้รับความเสียหายที่ดิน มีมูลค่าลดลง ร้านอาหารและร้านวัตถุดิบ ได้รับผลกระทบ หุ้น มีราคาลดลงทองคำ มีราคาสูงขึ้น',
+        description: 'Agricultural crops are damaged, and land values drop. Restaurants and grain stores suffer. Stocks decline while gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ความไม่แน่นอนสูง ทำให้ผู้คนหาที่หลบภัย' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'พื้นที่เสี่ยงภัยธรรมชาติ มีมูลค่าลดลงอย่างมากจากความเสียหายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นของนักลงทุนและตลาดมีความผันผวนรุนแรง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'วัตถุดิบหายากและแพงขึ้น และอาจเกิดภัยพิบัติกระทบร้านโดยตรง' },
-          { assetName: 'ร้านวัตถุดิบ', change: -5, description: 'ผลผลิตทางการเกษตรเสียหายอย่างหนัก วัตถุดิบขาดแคลนและมีราคาสูงขึ้นมาก' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'เส้นทางขนส่งเสียหาย และการผลิตหยุดชะงัก' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากภัยพิบัติและการหยุดชะงักทางเศรษฐกิจ' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากภัยพิบัติและการหยุดชะงักทางเศรษฐกิจ' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากภัยพิบัติและการหยุดชะงักทางเศรษฐกิจ' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มประกันภัยได้รับผลกระทบอย่างหนักจากการชดเชยค่าสินไหมมหาศาล' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากภัยพิบัติและการหยุดชะงักทางเศรษฐกิจ' },
-          { assetName: 'stockF', change: -1, description: 'มีผลกระทบทางอ้อมต่อ ห่วงโซ่อุปทาน หรือ ต้นทุนการดำเนินงาน ของบริษัทเทคโนโลยีบางแห่ง แต่ไม่เท่ากับภาคเกษตรหรืออสังหาริมทรัพย์' },
-          { assetName: 'stockG', change: 1, description: 'ภัยพิบัติและความไม่แน่นอน ส่งผลให้ผู้คนหันหาทองคำเพื่อเป็นสินทรัพย์ปลอดภัย Gold Futures จะสะท้อนความต้องการที่เพิ่มขึ้นนี้' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'High uncertainty drives people to seek shelter in safe-haven assets.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'High-risk areas see plummeting values due to damage and investment stagnation.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Market volatility spikes as investor confidence wavers.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Ingredients become scarce and expensive; stores may be physically impacted.' },
+          { assetName: 'ร้านธัญพืช', change: -5, description: 'Severe agricultural damage leads to extreme shortages and surging costs.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Damaged infrastructure halts shipping routes and production.' },
+          { assetName: 'stockA', change: -1, description: 'Most stocks are hit by the disaster and resulting economic disruption.' },
+          { assetName: 'stockB', change: -1, description: 'Broad market decline due to infrastructure damage and logistics issues.' },
+          { assetName: 'stockC', change: -1, description: 'Broad market decline due to infrastructure damage and logistics issues.' },
+          { assetName: 'stockD', change: -1, description: 'Insurance companies face heavy losses from massive insurance payouts.' },
+          { assetName: 'stockE', change: -1, description: 'Broad market decline due to infrastructure damage and logistics issues.' },
+          { assetName: 'stockF', change: -1, description: 'Indirect impact via supply chain disruptions and higher operational costs.' },
+          { assetName: 'stockG', change: 1, description: 'Disasters drive demand for Gold; Gold Futures reflect this flight to safety.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/pLpQyjTN/9.png",
       sentiment: -1,
     },
     {
-      text: 'ประเทศชาติลงทุนครั้งใหญ่ รัฐบาลทุ่มงบประมาณสร้างถนน รถไฟความเร็วสูง และท่าเรือใหม่ สร้างงาน สร้างโอกาส เชื่อมโยงทุกสิ่งเข้าด้วยกัน',
+      text: 'The nation undertakes massive investment. The government pours budget into roads, high-speed rail, and new ports, creating jobs and connecting the economy.',
       results: {
-        description: 'ที่ดิน มีมูลค่าเพิ่มขึ้น บริการส่งพัสดุ ได้รับประโยชน์ ร้านอาหารและร้านวัตถุดิบ มียอดขายเพิ่มขึ้น หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้น',
+        description: 'Land values surge. Delivery services benefit. Restaurants and grain stores see higher sales. Infrastructure-related stocks rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 3, description: 'ที่ดินในพื้นที่ที่ได้รับประโยชน์จากโครงการคมนาคมและสาธารณูปโภคจะมีมูลค่าเพิ่มขึ้นอย่างมาก' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความเชื่อมั่นในเศรษฐกิจดีขึ้น อาจช่วยหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ผู้คนมีงานทำและการเดินทางสะดวกขึ้น ทำให้มียอดขายเพิ่มขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'การขนส่งสะดวกขึ้น และเศรษฐกิจดีขึ้น ทำให้ยอดขายวัตถุดิบเพิ่มขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'ปริมาณการขนส่งเพิ่มขึ้นอย่างมาก จากการก่อสร้างและการเติบโตทางเศรษฐกิจ' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นกลุ่มเทคโนโลยีอาจได้รับผลดีจากการลงทุนด้านโครงสร้างพื้นฐานดิจิทัล' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นกลุ่มอุตสาหกรรมการผลิต ได้รับประโยชน์จากความต้องการที่เพิ่มขึ้นและการขนส่งที่ดีขึ้น' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มก่อสร้างและวัสดุก่อสร้างได้รับประโยชน์โดยตรงจากโครงการของรัฐ' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงินได้รับประโยชน์จากการลงทุนและกิจกรรมทางเศรษฐกิจที่เพิ่มขึ้น' },
-          { assetName: 'stockE', change: 1, description: 'หุ้นกลุ่มโลจิสติกส์และขนส่ง ได้รับประโยชน์โดยตรงจากโครงสร้างพื้นฐานที่ดีขึ้น' },
-          { assetName: 'stockF', change: 1, description: 'โครงการโครงสร้างพื้นฐานอาจมีการใช้ เทคโนโลยี (เช่น ระบบควบคุมอัจฉริยะ) แต่ผลกระทบโดยตรงต่อหุ้นเทคโนโลยีภาพรวมไม่สูงมากนัก' },
-          { assetName: 'stockG', change: 0, description: 'การลงทุนโครงสร้างพื้นฐานเป็น ปัจจัยเชิงบวกต่อเศรษฐกิจในประเทศ แต่ไม่มีผลกระทบโดยตรงต่อทองคำในฐานะสินทรัพย์ปลอดภัยระดับโลก' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'No direct impact on the global value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 3, description: 'Land near new transport hubs and utility projects sees a massive value increase.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Improved economic confidence can provide a boost to the digital asset market.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Increased employment and easier travel lead to higher foot traffic and sales.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Smoother logistics and a better economy drive raw material demand.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Shipping volumes surge due to construction and overall economic expansion.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks may benefit from digital infrastructure investments.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing gains from increased demand and improved logistics.' },
+          { assetName: 'stockC', change: 1, description: 'Construction and material stocks benefit directly from government contracts.' },
+          { assetName: 'stockD', change: 1, description: 'Financial stocks benefit from increased lending and economic activity.' },
+          { assetName: 'stockE', change: 1, description: 'Logistics and transport stocks benefit directly from better infrastructure.' },
+          { assetName: 'stockF', change: 1, description: 'Smart infrastructure projects may utilize tech services, boosting the sector.' },
+          { assetName: 'stockG', change: 0, description: 'Domestic infrastructure investment is positive but doesn\'t impact gold as a global safe haven.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/pLpQyjTN/9.png",
       sentiment: 1,
     },
     {
-      text: 'ประเทศยักษ์ใหญ่เผชิญภาวะถังแตก หนี้ของรัฐบาลพุ่งสูงขึ้นอย่างมาก นักลงทุนเริ่มไม่มั่นใจว่ารัฐบาลจะสามารถชำระหนี้ได้หรือไม่ ส่งผลให้ตลาดการเงินปั่นป่วน',
+      text: 'A major global power faces a fiscal crisis. Government debt skyrockets, and investors lose confidence in its ability to repay, causing global market turmoil.',
       results: {
-        description: 'ตลาด มีความผันผวนสูง หุ้น, คริปโตเคอร์เรนซี, และที่ดิน มีราคาลดลงอย่างมากร้านค้า มียอดขายตกต่ำทองคำ มีราคาสูงขึ้น',
+        description: 'Market volatility spikes. Stocks, Crypto, and Land prices drop significantly. Store sales plummet while gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 3, description: 'ความไม่แน่นอนสูง และความกังวลต่อเสถียรภาพของประเทศ' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ความเชื่อมั่นของนักลงทุนลดลง และเศรษฐกิจชะลอตัว ทำให้มูลค่าอสังหาริมทรัพย์ลดลง' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นอย่างรุนแรง และตลาดมีความผันผวนสูง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'กำลังซื้อของผู้บริโภคลดลงและธุรกิจต้องเผชิญกับความไม่แน่นอนทางเศรษฐกิจ' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'กำลังซื้อของผู้บริโภคลดลงและธุรกิจต้องเผชิญกับความไม่แน่นอนทางเศรษฐกิจ' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'การค้าขายลดลง และธุรกิจชะลอตัว' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเนื่องจากความเชื่อมั่นในระบบเศรษฐกิจหายไป' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเนื่องจากความเชื่อมั่นในระบบเศรษฐกิจหายไป' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเนื่องจากความเชื่อมั่นในระบบเศรษฐกิจหายไป' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มการเงินได้รับผลกระทบอย่างหนักที่สุดจากวิกฤตหนี้ภาครัฐ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเนื่องจากความเชื่อมั่นในระบบเศรษฐกิจหายไป' },
-          { assetName: 'stockF', change: -1, description: 'ความผันผวนและความไม่มั่นใจในตลาดการเงิน ทำให้การลงทุนในสินทรัพย์เสี่ยงสูงอย่างหุ้นเทคโนโลยีลดลงอย่างมาก' },
-          { assetName: 'stockG', change: 1, description: 'ความไม่มั่นคงทางเศรษฐกิจและการเงิน ในประเทศใหญ่ๆ ทำให้ทองคำเป็นที่ต้องการในฐานะสินทรัพย์ปลอดภัย Gold Futures ก็จะได้รับอานิสงส์จากการเก็งกำไรในสภาวะนี้' },
+          { assetName: 'ทองคำ', changeLevel: 3, description: 'High uncertainty and fear regarding national stability drive demand for gold.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Loss of investor confidence and economic slowdown lead to lower property values.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Severe lack of confidence causes high volatility and sell-offs.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Consumer purchasing power drops amid extreme economic uncertainty.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Consumer purchasing power drops amid extreme economic uncertainty.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Trade slows down and business activities stall.' },
+          { assetName: 'stockA', change: -1, description: 'Equity markets crash as systemic economic confidence vanishes.' },
+          { assetName: 'stockB', change: -1, description: 'Equity markets crash as systemic economic confidence vanishes.' },
+          { assetName: 'stockC', change: -1, description: 'Equity markets crash as systemic economic confidence vanishes.' },
+          { assetName: 'stockD', change: -1, description: 'Financial stocks are most severely impacted by the sovereign debt crisis.' },
+          { assetName: 'stockE', change: -1, description: 'Equity markets crash as systemic economic confidence vanishes.' },
+          { assetName: 'stockF', change: -1, description: 'Market panic causes investors to exit high-risk assets like tech stocks.' },
+          { assetName: 'stockG', change: 1, description: 'Sovereign debt crisis in major powers makes gold the premier safe-haven choice.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/ZK1nFvHz/11.png",
       sentiment: -1,
     },
     {
-      text: 'หลายประเทศร่วมมือกันจัดตั้งพันธมิตรทางเศรษฐกิจ ลดกำแพงทางการค้า ทำให้ภูมิภาคแข็งแกร่งและดึงดูดการลงทุนมากขึ้น',
+      text: 'Multiple nations form a strategic economic alliance, lowering trade barriers and strengthening the region to attract more investment.',
       results: {
-        description: 'การค้า เติบโตร้านวัตถุดิบและบริการส่งพัสดุ ได้รับประโยชน์หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้นที่ดิน มีมูลค่าเพิ่มขึ้น ทองคำ คงที่',
+        description: 'Trade flourishes. Grain stores and delivery services benefit. Related stocks rise, and land value increases. Gold remains stable.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ความไม่แน่นอนทางการค้าลดลง ไม่ได้กระตุ้นความต้องการทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'การลงทุนจากต่างชาติเพิ่มขึ้น และเศรษฐกิจเติบโต ทำให้มูลค่าที่ดินเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความเชื่อมั่นในภูมิภาคดีขึ้น อาจช่วยหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'การค้าขายดีขึ้นและเศรษฐกิจเติบโต' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'การค้าขายวัตถุดิบง่ายขึ้น และต้นทุนลดลง' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'ปริมาณการขนส่งเพิ่มขึ้นจากการค้าระหว่างประเทศที่คึกคัก' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นกลุ่มเทคโนโลยีได้รับประโยชน์จากการเข้าถึงตลาดภูมิภาคที่ใหญ่ขึ้น' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นกลุ่มการผลิตได้รับประโยชน์จากการเข้าถึงตลาดใหม่และแหล่งวัตถุดิบ' },
-          { assetName: 'stockC', change: 1, description: 'หุ้นกลุ่มอุตสาหกรรมได้รับประโยชน์จากการขยายตลาดในภูมิภาค' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงินได้รับประโยชน์จากการค้าขายและการลงทุนที่เพิ่มขึ้น' },
-          { assetName: 'stockE', change: 1, description: 'หุ้นบริษัทส่งออก/นำเข้า ที่มีธุรกิจในภูมิภาคจะเติบโต' },
-          { assetName: 'stockF', change: 1, description: 'การค้าที่เติบโต อาจเปิดตลาดใหม่และลดอุปสรรคให้กับบริษัทเทคโนโลยีที่ต้องการขยายธุรกิจในภูมิภาค' },
-          { assetName: 'stockG', change: 0, description: 'ความมั่นคงทางเศรษฐกิจที่เพิ่มขึ้น ในภูมิภาคทำให้ความต้องการทองคำในฐานะสินทรัพย์ปลอดภัยลดลง จึงไม่มีผลกระทบต่อ Gold Futures' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'Reduced trade uncertainty lowers the immediate demand for gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Foreign investment and regional growth drive up land values.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Improved regional confidence can support the overall crypto market.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Trade growth and economic expansion boost consumer spending.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Easier raw material trade and lower costs benefit the sector.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Shipping volume increases due to vibrant regional trade.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks benefit from access to a larger regional market.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing gains from new markets and easier resource access.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial stocks benefit from regional market expansion.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms benefit from increased trade and investment flows.' },
+          { assetName: 'stockE', change: 1, description: 'Export/Import companies with regional presence see growth.' },
+          { assetName: 'stockF', change: 1, description: 'Reduced barriers open new markets for tech services expansion.' },
+          { assetName: 'stockG', change: 0, description: 'Regional economic stability reduces gold demand; no major impact on Gold Futures.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/ZK1nFvHz/11.png",
       sentiment: 1,
     },
     {
-      text: 'การหางานง่าย แต่การหาคนทำงานกลับยาก หลายอุตสาหกรรมทั่วโลกประสบปัญหาขาดแคลนแรงงานอย่างหนัก ทำให้ต้นทุนการผลิตพุ่งสูงขึ้นและประสิทธิภาพลดลง',
+      text: 'Jobs are plenty, but workers are scarce. Industries worldwide face a severe labor shortage, driving up production costs and reducing efficiency.',
       results: {
-        description: 'ต้นทุนการผลิต เพิ่มขึ้น การผลิต ชะลอตัวร้านอาหารและร้านวัตถุดิบ ได้รับผลกระทบอย่างหนัก หุ้นที่พึ่งพาแรงงานมาก มีราคาลดลง ทองคำ มีราคาสูงขึ้นเล็กน้อย',
+        description: 'Production costs rise, and output slows. Restaurants and grain stores are heavily impacted. Labor-intensive stocks fall; gold rises slightly.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'สูงขึ้นเล็กน้อย: ความกังวลต่อเศรษฐกิจ ที่ต้องเผชิญกับต้นทุนแรงงานที่สูงขึ้น' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ไม่ได้รับผลกระทบโดยตรง จากการขาดแคลนแรงงาน แต่การลงทุนอาจชะลอตัว' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ไม่ได้รับผลกระทบโดยตรงแต่ตลาดโดยรวมอาจซบเซา' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'หาพนักงานยากและต้องจ่ายค่าแรงสูงขึ้น ทำให้ต้นทุนเพิ่มและกำไรลดลง' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'หาแรงงานภาคการผลิตยากทำให้ต้นทุนสูงขึ้นและผลิตสินค้าได้น้อยลง' },
-          { assetName: 'บริการส่งพัสดุ', change: -3, description: 'หาคนขับและพนักงานส่งของยากทำให้บริการมีปัญหาและต้นทุนเพิ่มขึ้น' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นกลุ่มเทคโนโลยีอาจได้รับผลกระทบจากต้นทุนแรงงานในภาคการวิจัยและพัฒนา' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นกลุ่มการผลิต ที่พึ่งพาแรงงานเข้มข้นจะได้รับผลกระทบอย่างหนักจากต้นทุนแรงงานที่สูงขึ้น' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นกลุ่มอุตสาหกรรม ที่ใช้แรงงานจำนวนมากจะได้รับผลกระทบ' },
-          { assetName: 'stockD', change: -1, description: ' หุ้นกลุ่มบริการ ที่พึ่งพาแรงงานมากจะได้รับผลกระทบ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นกลุ่มค้าปลีก ที่ต้องใช้พนักงานจำนวนมากจะได้รับผลกระทบ' },
-          { assetName: 'stockF', change: -1, description: 'ต้นทุนแรงงานที่สูงขึ้นอาจส่งผลต่อ งบประมาณ R&D หรือ การขยายธุรกิจ ของบริษัทเทคโนโลยีบางแห่ง อย่างไรก็ตาม บริษัทเทคโนโลยีบางส่วนอาจได้รับประโยชน์จากการแก้ปัญหาแรงงานด้วย Automation' },
-          { assetName: 'stockG', change: 1, description: 'ต้นทุนการผลิตที่เพิ่มขึ้น และ การผลิตที่ชะลอตัว อาจก่อให้เกิดความกังวลด้านเงินเฟ้อและเศรษฐกิจเล็กน้อย ทำให้ทองคำและ Gold Futures ปรับตัวสูงขึ้นเล็กน้อย' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Rises slightly due to economic concerns over high labor-driven inflation.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Not directly affected, though investment activity may slow.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'No direct impact, though the broader market might feel sluggish.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Difficult hiring and high wage costs squeeze profit margins.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Labor shortages in production lead to higher costs and lower output.' },
+          { assetName: 'บริการส่งพัสดุ', change: -3, description: 'Driver and staff shortages disrupt service and increase operational costs.' },
+          { assetName: 'stockA', change: -1, description: 'Tech sector may face higher R&D labor costs.' },
+          { assetName: 'stockB', change: -1, description: 'Labor-intensive manufacturing is hit hard by rising wage expenses.' },
+          { assetName: 'stockC', change: -1, description: 'Industries reliant on manual labor face significant cost pressures.' },
+          { assetName: 'stockD', change: -1, description: 'Service sectors with high headcount see profitability drop.' },
+          { assetName: 'stockE', change: -1, description: 'Retail stocks suffer from the need for high staffing levels.' },
+          { assetName: 'stockF', change: -1, description: 'High labor costs hurt R&D budgets, though automation-focused firms might eventually gain.' },
+          { assetName: 'stockG', change: 1, description: 'Rising costs and production slowdowns trigger inflation fears, boosting Gold Futures.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/W4V4xRx9/13.png",
       sentiment: -1,
     },
     {
-      text: 'โรงงานอัจฉริยะถือกำเนิดขึ้น หุ่นยนต์และระบบอัตโนมัติเข้ามาแทนที่แรงงานคน ทำให้การผลิตรวดเร็ว ประหยัด และมีประสิทธิภาพสูงสุด',
+      text: 'The era of Smart Factories begins. Robots and automation replace human labor, making production faster, cheaper, and highly efficient.',
       results: {
-        description: 'ต้นทุนการผลิต ลดลง หุ้นของบริษัทเทคโนโลยีและบริษัทที่ปรับตัวใช้ AI มีราคาสูงขึ้น ที่ดินสำหรับโรงงานอัจฉริยะมีมูลค่าเพิ่มขึ้น สินทรัพย์อื่น คงที่',
+        description: 'Production costs drop. Tech and AI-integrated stocks surge. Land for smart factories increases in value, while other assets stay stable.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ที่ดินสำหรับโรงงานอัจฉริยะ อาจมีมูลค่าเพิ่มขึ้นเล็กน้อย แต่ไม่ส่งผลกระทบโดยรวม' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความก้าวหน้าทางเทคโนโลยีช่วยหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง แต่ต้นทุนบางอย่างอาจลดลง' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'ไม่มีผลกระทบโดยตรง แต่การผลิตวัตถุดิบอาจมีประสิทธิภาพสูงขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'การขนส่งมีประสิทธิภาพมากขึ้น จากระบบอัตโนมัติ' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี AI และหุ่นยนต์ ได้รับประโยชน์โดยตรงจากการปฏิวัติอุตสาหกรรม' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต ที่นำเทคโนโลยีนี้มาใช้ จะมีประสิทธิภาพและกำไรสูงขึ้น' },
-          { assetName: 'stockC', change: 1, description: 'หุ้นกลุ่มอุตสาหกรรม ที่สามารถปรับตัวได้จะเติบโต' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจเทคโนโลยี' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีและระบบอัตโนมัติได้รับประโยชน์โดยตรงจากการเติบโตของ Industry 4.0' },
-          { assetName: 'stockF', change: 1, description: 'นี่คือแกนหลักของเทคโนโลยี! บริษัทที่เกี่ยวข้องกับ AI, Automation, IoT จะได้รับประโยชน์มหาศาลจาก การลดต้นทุนการผลิต และ ประสิทธิภาพที่เพิ่มขึ้น' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การเปลี่ยนแปลงเชิงโครงสร้างอุตสาหกรรม ที่เป็นบวกต่อเศรษฐกิจในระยะยาว ไม่ได้สร้างความไม่มั่นคงหรือเงินเฟ้อที่ส่งผลต่อทองคำ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Land for smart factories may see a slight value increase.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Technological leaps generally support a positive market sentiment.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact, but overall operational costs may eventually drop.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'No direct impact, though ingredient production efficiency may rise.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Logistics become more efficient through automated systems.' },
+          { assetName: 'stockA', change: 1, description: 'AI and Robotics stocks benefit directly from this industrial revolution.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing firms adopting this tech see higher efficiency and profit.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial stocks that successfully pivot to automation see growth.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in automation technology benefit.' },
+          { assetName: 'stockE', change: 1, description: 'Automation and tech systems stocks benefit from Industry 4.0 trends.' },
+          { assetName: 'stockF', change: 1, description: 'This is the core of tech! AI, IoT, and Automation firms gain from massive demand.' },
+          { assetName: 'stockG', change: 0, description: 'Industrial structural changes are positive and don\'t trigger gold-relevant inflation.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/Tw7YyK1S/14.png",
       sentiment: 1,
     },
     {
-      text: 'รัฐบาลจัดเก็บภาษีเพิ่มขึ้น สินทรัพย์บางชนิดและกำไรของธุรกิจถูกเก็บภาษีเพิ่มขึ้น เพื่อนำรายได้เข้าภาครัฐ ทำให้การลงทุนซบเซา',
+      text: 'The government increases taxes. Business profits and certain assets are taxed higher to raise state revenue, leading to stagnant investment.',
       results: {
-        description: 'กำไรธุรกิจ ลดลง หุ้น, ที่ดิน, คริปโตเคอร์เรนซี มีราคาลดลง ร้านอาหาร, วัตถุดิบ, และบริการส่งพัสดุ ได้รับผลกระทบทองคำ มีราคาสูงขึ้น',
+        description: 'Business profits drop. Stocks, Land, and Crypto prices fall. Retail and delivery services are hit. Gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ความไม่แน่นอนทางเศรษฐกิจ และการลดลงของกำไรจากสินทรัพย์อื่น' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ภาระภาษีที่ดินเพิ่มขึ้นทำให้ต้นทุนการถือครองสูงขึ้นและผลตอบแทนลดลง' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'กำไรจากการลงทุนลดลง จากภาษีที่สูงขึ้น ทำให้ความน่าสนใจลดลง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'ต้นทุนธุรกิจเพิ่มขึ้น และกำลังซื้อของผู้บริโภคอาจลดลงจากภาษี' },
-          { assetName: 'ร้านวัตถุดิบ', change: -4, description: 'ต้นทุนธุรกิจเพิ่มขึ้น และกำลังซื้อของผู้บริโภคอาจลดลงจากภาษี' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'ต้นทุนธุรกิจเพิ่มขึ้น และอาจได้รับผลกระทบจากกำลังซื้อที่ลดลง' },
-          { assetName: 'stockA', change: -1, description: 'กำไรของบริษัทลดลง จากภาษีที่สูงขึ้น ทำให้หุ้นไม่น่าสนใจ' },
-          { assetName: 'stockB', change: -1, description: 'กำไรของบริษัทลดลง จากภาษีที่สูงขึ้น ทำให้หุ้นไม่น่าสนใจ' },
-          { assetName: 'stockC', change: -1, description: 'กำไรของบริษัทลดลง จากภาษีที่สูงขึ้น ทำให้หุ้นไม่น่าสนใจ' },
-          { assetName: 'stockD', change: -1, description: 'กลุ่มการเงินได้รับผลกระทบ จากภาษีธุรกิจที่สูงขึ้นและกิจกรรมทางเศรษฐกิจที่ชะลอตัว' },
-          { assetName: 'stockE', change: -1, description: 'กำไรของบริษัทลดลง จากภาษีที่สูงขึ้น ทำให้หุ้นไม่น่าสนใจ' },
-          { assetName: 'stockF', change: -1, description: 'กำไรธุรกิจที่ลดลง โดยตรงจากการเก็บภาษีเพิ่มขึ้น ส่งผลให้ความน่าสนใจในการลงทุนในหุ้นเทคโนโลยีลดลง' },
-          { assetName: 'stockG', change: 1, description: 'ภาษีที่เพิ่มขึ้นอาจส่งผลให้ เศรษฐกิจชะลอตัวลง และ ความไม่แน่นอนทางการคลัง เพิ่มขึ้น ทำให้ทองคำเป็นสินทรัพย์ปลอดภัยที่น่าสนใจ' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Economic uncertainty and lower yields from other assets drive gold demand.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Higher property taxes increase holding costs and reduce investment returns.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'High taxes on capital gains make the market less attractive.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Increased business costs and potentially lower consumer spending.' },
+          { assetName: 'ร้านธัญพืช', change: -4, description: 'Increased business costs and potentially lower consumer spending.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Higher costs and reduced consumer purchasing power hit logistics.' },
+          { assetName: 'stockA', change: -1, description: 'Company profits drop due to higher taxes, making stocks less attractive.' },
+          { assetName: 'stockB', change: -1, description: 'Company profits drop due to higher taxes, making stocks less attractive.' },
+          { assetName: 'stockC', change: -1, description: 'Company profits drop due to higher taxes, making stocks less attractive.' },
+          { assetName: 'stockD', change: -1, description: 'Financial sector is hit by higher taxes and slower economic activity.' },
+          { assetName: 'stockE', change: -1, description: 'Company profits drop due to higher taxes, making stocks less attractive.' },
+          { assetName: 'stockF', change: -1, description: 'Taxation directly reduces net profits, lowering the appeal of tech investments.' },
+          { assetName: 'stockG', change: 1, description: 'Increased taxes can slow the economy; Gold becomes an attractive safety play.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/ZKyKRKS7/15.png",
       sentiment: -1,
     },
     {
-      text: 'แหล่งแร่หายากมหาศาลที่จำเป็นต่อเทคโนโลยีสมัยใหม่ถูกค้นพบ ทำให้ราคาสินแร่ผันผวนและเกิดอุตสาหกรรมใหม่ขึ้น',
+      text: 'Vast deposits of rare minerals essential for modern technology are discovered, causing price fluctuations and birthing new industries.',
       results: {
-        description: 'หุ้นที่เกี่ยวข้องกับแร่และเทคโนโลยีใหม่ๆ มีราคาสูงขึ้น ร้านวัตถุดิบ ได้รับประโยชน์ ทองคำคงที่ ที่ดินบริเวณแหล่งแร่มีมูลค่าเพิ่มขึ้น',
+        description: 'Mining and tech-related stocks surge. Grain stores benefit. Gold stays stable, while land near mines increases in value.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่ใช่แร่ชนิดนั้น และไม่ได้รับผลกระทบโดยตรง' },
-          { assetName: 'ที่ดิน', changeLevel: 3, description: 'ที่ดินบริเวณแหล่งแร่ และเส้นทางขนส่งแร่จะมีมูลค่าเพิ่มขึ้นอย่างมาก' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'เทคโนโลยีที่ใช้แร่ อาจเติบโตขึ้น หนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีธุรกิจอาหารที่เกี่ยวข้อง' },
-          { assetName: 'ร้านวัตถุดิบ', change: 3, description: 'มีวัตถุดิบใหม่ๆ ราคาถูกลงสำหรับอุตสาหกรรม' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'อาจมียอดจัดส่งเพิ่มขึ้นจากการขนส่งแร่และสินค้าที่เกี่ยวข้อง' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี ที่ใช้แร่นั้น ได้รับประโยชน์จากต้นทุนที่ถูกลง' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต ที่ใช้แร่นั้น ได้รับประโยชน์จากต้นทุนที่ถูกลง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มเหมืองแร่ ที่อาจเป็นผู้ค้นพบหรือแปรรูปแร่นั้น' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจที่เกี่ยวข้องกับการค้นพบแร่' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีขั้นสูง ที่พึ่งพาแร่หายากในการผลิต' },
-          { assetName: 'stockF', change: 1, description: 'แร่หายากจำเป็นต่อการผลิต อุปกรณ์เทคโนโลยี การค้นพบนี้อาจช่วย ลดต้นทุน หรือ เพิ่มการผลิต ในระยะยาว' },
-          { assetName: 'stockG', change: 0, description: 'การค้นพบแร่หายากไม่มีผลกระทบโดยตรงต่อทองคำ ซึ่งเป็นสินทรัพย์ที่แตกต่างกัน' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'Gold is not among these minerals and is not directly affected.' },
+          { assetName: 'ที่ดิน', changeLevel: 3, description: 'Land near discovery sites and transport routes sees a huge value spike.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Growth in mineral-reliant technologies supports the broader market.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact unless localized business booms near mines.' },
+          { assetName: 'ร้านธัญพืช', change: 3, description: 'New industries provide cheaper raw materials for production.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Shipping volumes increase for minerals and derived products.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks using these minerals benefit from lower component costs.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing firms benefit from more affordable essential materials.' },
+          { assetName: 'stockC', change: 1, description: 'Mining stocks involved in processing or discovery see massive gains.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in the new mineral boom see growth.' },
+          { assetName: 'stockE', change: 1, description: 'High-tech firms reliant on rare minerals see expanded production capability.' },
+          { assetName: 'stockF', change: 1, description: 'Rare minerals are vital for tech hardware; this helps reduce long-term costs.' },
+          { assetName: 'stockG', change: 0, description: 'Mineral discovery has no direct impact on gold, which is a different asset class.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/XYfjfHX9/16.png",
       sentiment: 1,
     },
     {
-      text: 'เส้นทางค้าขายหยุดชะงัก โรงงานขนาดใหญ่ปิดตัวลง ทำให้สินค้าขาดตลาดทั่วโลกและราคาสินค้าพุ่งสูงขึ้น',
+      text: 'Major trade routes are disrupted and large factories shut down, causing global product shortages and skyrocketing prices.',
       results: {
-        description: 'สินค้า ขาดแคลน ร้านวัตถุดิบและร้านอาหาร หาของยาก บริการส่งพัสดุ ติดขัด หุ้นที่พึ่งพาการนำเข้าและส่งออก มีราคาลดลงอย่างมากทองคำ มีราคาสูงขึ้น',
+        description: 'Goods are scarce. Grain stores and restaurants struggle with supply. Delivery services stall. Export/Import stocks fall; Gold rises.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ความไม่แน่นอนสูง และภาวะเงินเฟ้อจากสินค้าขาดแคลน' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ไม่ได้รับผลกระทบโดยตรง แต่การลงทุนใหม่ๆ อาจชะลอตัว' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ขาดความเชื่อมั่นของนักลงทุนและตลาดโดยรวมมีความผันผวนสูง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'วัตถุดิบขาดแคลนและราคาแพงขึ้น ทำให้ต้นทุนสูงขึ้นและไม่สามารถผลิตได้' },
-          { assetName: 'ร้านวัตถุดิบ', change: -3, description: 'ไม่สามารถจัดหาวัตถุดิบได้ หรือมีต้นทุนสูงขึ้นมาก' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'การขนส่งติดขัด และปริมาณสินค้าที่ต้องจัดส่งลดลง' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นกลุ่มเทคโนโลยีได้รับผลกระทบจากการขาดแคลนชิ้นส่วนในการผลิต' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นกลุ่มการผลิตได้รับผลกระทบโดยตรงจากการขาดแคลนวัตถุดิบและการผลิตที่ชะงักงัน' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นกลุ่มอุตสาหกรรมได้รับผลกระทบจากการหยุดชะงักของห่วงโซ่อุปทาน' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มการเงินได้รับผลกระทบจากความเสี่ยงด้านสินเชื่อและการชะลอตัวทางเศรษฐกิจ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นบริษัทส่งออก/นำเข้า ได้รับผลกระทบอย่างรุนแรงจากการหยุดชะงักของห่วงโซ่อุปทาน' },
-          { assetName: 'stockF', change: -1, description: 'การหยุดชะงักของการผลิตและการขนส่ง ส่งผลกระทบอย่างรุนแรงต่อบริษัทเทคโนโลยีที่พึ่งพาการนำเข้า/ส่งออกชิ้นส่วนและผลิตภัณฑ์สำเร็จรูป' },
-          { assetName: 'stockG', change: 1, description: 'สินค้าขาดแคลน และ ราคาสินค้าที่พุ่งสูงขึ้น บ่งบอกถึงภาวะเงินเฟ้อและความไม่มั่นคงทางเศรษฐกิจ ทำให้ทองคำเป็นสินทรัพย์ที่ถูกมองว่าปลอดภัย' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'High uncertainty and inflation from shortages drive gold demand.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'No direct impact, but new investments may slow down.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'Low investor confidence and high overall market volatility.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Ingredient shortages and high prices squeeze profit margins.' },
+          { assetName: 'ร้านธัญพืช', change: -3, description: 'Inability to source raw materials leads to higher operational costs.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Logistics disruptions and reduced shippable goods hit the sector.' },
+          { assetName: 'stockA', change: -1, description: 'Tech stocks suffer from critical component and hardware shortages.' },
+          { assetName: 'stockB', change: -1, description: 'Manufacturing is hit directly by raw material scarcity and halted lines.' },
+          { assetName: 'stockC', change: -1, description: 'Industrial stocks suffer from severe supply chain breaks.' },
+          { assetName: 'stockD', change: -1, description: 'Financial stocks feel the impact of credit risks and an economic slowdown.' },
+          { assetName: 'stockE', change: -1, description: 'Export/Import companies are severely damaged by supply chain halts.' },
+          {Assetname: 'stockF', change: -1, description: 'Disruption in manufacturing and logistics hits tech firms reliant on global parts.' },
+          { assetName: 'stockG', change: 1, description: 'Shortages and surging prices signal inflation; Gold is viewed as the safe bet.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/0jKxbZLM/17.png",
       sentiment: -1,
     },
     {
-      text: 'ทั้งภาครัฐและเอกชนทุ่มงบประมาณมหาศาลเพื่อพัฒนาเทคโนโลยีอวกาศ ทำให้เกิดนวัตกรรมและการจ้างงานใหม่ๆ',
+      text: 'Governments and private sectors invest heavily in space technology, leading to new innovations and job creation.',
       results: {
-        description: 'เทคโนโลยีใหม่ เกิดขึ้น การจ้างงาน เพิ่มขึ้น หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้น คริปโตเคอร์เรนซี ได้รับอานิสงส์',
+        description: 'New technology emerges and employment rises. Related stocks surge. Crypto gains from tech-driven sentiment.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ที่ดินสำหรับฐานปล่อยจรวด หรือศูนย์วิจัยอาจมีมูลค่าเพิ่มขึ้นเล็กน้อย' },
-          { assetName: 'คริปโต', changeLevel: 3, description: 'เทคโนโลยีอวกาศอาจใช้บล็อกเชนหรือเกิดสกุลเงินดิจิทัลในอวกาศ' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีธุรกิจอาหารที่เกี่ยวข้องกับอวกาศ' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีวัตถุดิบพิเศษ' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่จะมีการจัดส่งสินค้าเกี่ยวกับอวกาศเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีอวกาศ/ดาวเทียม ได้รับประโยชน์โดยตรงจากการลงทุนมหาศาล' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต ที่ผลิตชิ้นส่วนหรืออุปกรณ์สำหรับอวกาศ' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่เกี่ยวข้องกับเทคโนโลยีขั้นสูง' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจอวกาศ' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี/นวัตกรรม ที่มีส่วนร่วมในการพัฒนาเทคโนโลยีอวกาศ' },
-          { assetName: 'stockF', change: 1, description: 'เป็นการลงทุนโดยตรงใน เทคโนโลยีขั้นสูง ที่เกี่ยวข้องกับวิศวกรรม, วัสดุศาสตร์, AI ซึ่งเป็นแกนหลักของหุ้นเทคโนโลยี' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การลงทุนเฉพาะอุตสาหกรรม ไม่ได้สร้างความไม่มั่นคงทางเศรษฐกิจหรือเงินเฟ้อที่ส่งผลต่อทองคำ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Land for launch sites or research centers may see localized gains.' },
+          { assetName: 'คริปโต', changeLevel: 3, description: 'Space tech may integrate blockchain or drive "space economy" digital assets.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact unless niche "space-themed" food trends arise.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'No direct impact unless specialized nutrient needs arise.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'No direct impact unless shipping for space projects increases.' },
+          { assetName: 'stockA', change: 1, description: 'Space tech and satellite stocks benefit directly from massive investment.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturers of specialized space hardware see increased orders.' },
+          { assetName: 'stockC', change: 1, description: 'Advanced technology and engineering stocks see growth.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in space ventures benefit from long-term growth.' },
+          { assetName: 'stockE', change: 1, description: 'Innovation-driven tech stocks gain from space development R&D.' },
+          { assetName: 'stockF', change: 1, description: 'Investment in high-end engineering, materials, and AI is a win for tech giants.' },
+          { assetName: 'stockG', change: 0, description: 'Industry-specific investment doesn\'t trigger the instability that boosts gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/wxnRFrxr/18.png",
       sentiment: 1,
     },
     {
-      text: 'ผู้คนหันมาใส่ใจสุขภาพและสิ่งแวดล้อมมากขึ้น ผู้คนหันมาซื้อสินค้าที่เป็นมิตรต่อสิ่งแวดล้อมและดีต่อสุขภาพมากขึ้น ทำให้ธุรกิจต้องปรับตัวครั้งใหญ่',
+      text: 'Global awareness for health and the environment peaks. Consumers shift toward eco-friendly and healthy products, forcing a massive business pivot.',
       results: {
-        description: 'ธุรกิจต้อง ปรับตัวอย่างมากหุ้นของบริษัทที่ปรับตัวได้ดี มีราคาเพิ่มขึ้นทองคำและที่ดิน คงที่',
+        description: 'Businesses face a major shift. Firms that adapt well see stock growth. Gold and Land remain stable.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่ที่ดินสำหรับเกษตรอินทรีย์จะได้รับความนิยม' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง แต่ตลาดโดยรวมอาจตอบรับเทรนด์ใหม่' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ร้านอาหารที่ปรับตัวเน้นสุขภาพ หรือเป็นมิตรต่อสิ่งแวดล้อมจะได้รับความนิยม' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'วัตถุดิบออร์แกนิกและผลิตภัณฑ์เพื่อสุขภาพจะมีความต้องการสูงขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'อาจมียอดจัดส่งเพิ่มขึ้นจากสินค้าสุขภาพและสิ่งแวดล้อม' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นกลุ่มเทคโนโลยีที่เกี่ยวข้องกับสุขภาพหรือสิ่งแวดล้อมจะได้รับประโยชน์' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นผู้ผลิตสินค้าอุปโภคบริโภคที่ปรับตัวผลิตสินค้าสุขภาพและยั่งยืนได้' },
-          { assetName: 'stockC', change: 0, description: 'เป็นหุ้นกลุ่มอุตสาหกรรมดั้งเดิม ที่อาจต้องปรับตัวอย่างมาก' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจที่ปรับตัวได้' },
-          { assetName: 'stockE', change: 0, description: 'เป็นหุ้นกลุ่มค้าปลีกที่ต้องปรับตัวตามรสนิยมลูกค้าอย่างรวดเร็ว' },
-          { assetName: 'stockF', change: 1, description: 'บริษัทเทคโนโลยีที่สามารถ ปรับตัว หรือสร้าง นวัตกรรม ที่ตอบสนองความต้องการด้านสุขภาพและสิ่งแวดล้อมจะได้รับประโยชน์' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การเปลี่ยนแปลงเชิงสังคม ไม่ได้ส่งผลกระทบโดยตรงต่อเสถียรภาพเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'No direct impact, though organic farmland might see higher demand.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'No direct impact, though eco-friendly blockchains might gain traction.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Restaurants focusing on health and sustainability see higher popularity.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Demand for organic raw materials and health products rises.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Shipping volumes for health and eco-friendly goods increase.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks focused on health or environmental solutions benefit.' },
+          { assetName: 'stockB', change: 1, description: 'Consumer good manufacturers that pivot to sustainable products see growth.' },
+          { assetName: 'stockC', change: 0, description: 'Traditional industrial stocks may struggle and need to pivot.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in ESG-compliant businesses benefit.' },
+          { assetName: 'stockE', change: 0, description: 'Retailers must adapt quickly to changing consumer tastes.' },
+          { assetName: 'stockF', change: 1, description: 'Tech firms creating innovations for health and sustainability gain an edge.' },
+          { assetName: 'stockG', change: 0, description: 'A social shift doesn\'t directly impact economic stability or gold prices.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/BvhXFYwM/19.png",
       sentiment: 1,
     },
     {
-      text: 'ธนาคารสำคัญระดับโลกประสบปัญหาการล้มละลาย สร้างความตื่นตระหนกในตลาดการเงินทั่วโลก',
+      text: 'A major global bank faces bankruptcy, sparking panic throughout international financial markets.',
       results: {
-        description: 'ความเชื่อมั่นทางการเงิน หายไปอย่างรวดเร็ว หุ้น, คริปโตเคอร์เรนซี, และที่ดิน มีราคาลดลงอย่างมาก ร้านค้า มียอดขายตกต่ำ ทองคำ มีราคาสูงขึ้นอย่างมาก',
+        description: 'Financial confidence vanishes instantly. Stocks, Crypto, and Land prices crash. Store sales plummet; Gold prices surge.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 3, description: 'เป็นสินทรัพย์ปลอดภัยสูงสุด ในภาวะวิกฤตความเชื่อมั่นในระบบการเงิน' },
-          { assetName: 'ที่ดิน', changeLevel: -5, description: 'การปล่อยสินเชื่อหยุดชะงัก และความเชื่อมั่นในอสังหาริมทรัพย์หายไป' },
-          { assetName: 'คริปโต', changeLevel: -5, description: 'ขาดความเชื่อมั่นอย่างรุนแรง ในระบบการเงินทั้งหมด' },
-          { assetName: 'ร้านอาหาร', change: -5, description: 'ผู้คนขาดสภาพคล่องทางการเงินและความเชื่อมั่นในการจับจ่ายใช้สอยหายไป' },
-          { assetName: 'ร้านวัตถุดิบ', change: -5, description: 'ธุรกิจไม่สามารถเข้าถึงสินเชื่อหรือเงินทุนหมุนเวียนได้' },
-          { assetName: 'บริการส่งพัสดุ', change: -5, description: 'การค้าขายหยุดชะงักและระบบธนาคารมีปัญหา' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเพราะระบบการเงินหยุดชะงักและขาดสภาพคล่อง' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเพราะระบบการเงินหยุดชะงักและขาดสภาพคล่อง' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเพราะระบบการเงินหยุดชะงักและขาดสภาพคล่อง' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มการเงินได้รับผลกระทบอย่างหนักที่สุดจากการล้มละลายของธนาคาร' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นทุกตัวมีราคาตกต่ำอย่างรุนแรงเพราะระบบการเงินหยุดชะงักและขาดสภาพคล่อง' },
-          { assetName: 'stockF', change: -1, description: 'ความเชื่อมั่นทางการเงินที่หายไปอย่างรวดเร็ว จะทำให้ตลาดหุ้นดิ่งเหว หุ้นเทคโนโลยีซึ่งเป็นกลุ่มเสี่ยงจะได้รับผลกระทบสูงสุด' },
-          { assetName: 'stockG', change: 1, description: 'เป็น วิกฤตความเชื่อมั่นครั้งใหญ่ ทองคำจะถูกซื้ออย่างบ้าคลั่งในฐานะสินทรัพย์ปลอดภัยขั้นสูงสุด Gold Futures จะสะท้อนการพุ่งขึ้นของราคาในระดับรุนแรงที่สุด' },
+          { assetName: 'ทองคำ', changeLevel: 3, description: 'The ultimate safe haven during a systemic collapse of financial confidence.' },
+          { assetName: 'ที่ดิน', changeLevel: -5, description: 'Lending freezes and confidence in real estate disappears.' },
+          { assetName: 'คริปโต', changeLevel: -5, description: 'A severe loss of trust in the entire financial system leads to massive sell-offs.' },
+          { assetName: 'ร้านอาหาร', change: -5, description: 'Liquidity dries up and consumer confidence in spending vanishes.' },
+          { assetName: 'ร้านธัญพืช', change: -5, description: 'Businesses lose access to credit and working capital.' },
+          { assetName: 'บริการส่งพัสดุ', change: -5, description: 'Trade halts and the banking system failure disrupts logistics.' },
+          { assetName: 'stockA', change: -1, description: 'Equity prices crash due to systemic financial failure and lack of liquidity.' },
+          { assetName: 'stockB', change: -1, description: 'Equity prices crash due to systemic financial failure and lack of liquidity.' },
+          { assetName: 'stockC', change: -1, description: 'Equity prices crash due to systemic financial failure and lack of liquidity.' },
+          { assetName: 'stockD', change: -1, description: 'Financial stocks are most heavily devastated by a bank bankruptcy.' },
+          { assetName: 'stockE', change: -1, description: 'Equity prices crash due to systemic financial failure and lack of liquidity.' },
+          { assetName: 'stockF', change: -1, description: 'The rapid loss of confidence causes a market freefall, hitting high-risk tech stocks hard.' },
+          { assetName: 'stockG', change: 1, description: 'A massive crisis of confidence makes Gold Futures skyrocket as the ultimate safety play.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/KvX4tgJS/20.png",
       sentiment: -1,
     },
     {
-      text: 'ประเทศต่างๆ ร่วมมือกันจัดตั้งองค์กรใหม่เพื่อแก้ไขปัญหาสากล เช่น ความยากจน หรือโรคระบาด',
+      text: 'Nations worldwide collaborate to establish a new organization aimed at solving global issues like poverty and pandemics.',
       results: {
-        description: 'ความร่วมมือ เพิ่มขึ้น ปัญหา ลดลง เศรษฐกิจ มีเสถียรภาพหุ้นและคริปโตเคอร์เรนซี มีราคาสูงขึ้นเล็กน้อย ทองคำ มีราคาลดลงสินทรัพย์อื่น คงที่',
+        description: 'Increased cooperation leads to global stability. Stocks and Crypto see slight gains, while Gold prices drop as uncertainty fades.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ความไม่แน่นอนของโลกลดลง ทำให้ความน่าสนใจของทองคำลดลง' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'เสถียรภาพทางเศรษฐกิจที่ดีขึ้นอาจส่งผลดีต่อตลาดอสังหาริมทรัพย์' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความเชื่อมั่นในตลาดโลกดีขึ้นอาจช่วยหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'เศรษฐกิจมีเสถียรภาพและปัญหาลดลงทำให้ผู้คนกล้าใช้จ่าย' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'เศรษฐกิจมีเสถียรภาพและปัญหาลดลงทำให้ผู้คนกล้าใช้จ่าย' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'เศรษฐกิจมีเสถียรภาพและการค้าขายคล่องตัวขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'หุ้นทุกตัวมีราคาสูงขึ้นเล็กน้อยเพราะความร่วมมือสร้างเสถียรภาพ' },
-          { assetName: 'stockB', change: 1, description: 'หุ้นทุกตัวมีราคาสูงขึ้นเล็กน้อยเพราะความร่วมมือสร้างเสถียรภาพ' },
-          { assetName: 'stockC', change: 1, description: 'หุ้นทุกตัวมีราคาสูงขึ้นเล็กน้อยเพราะความร่วมมือสร้างเสถียรภาพ' },
-          { assetName: 'stockD', change: 1, description: 'หุ้นทุกตัวมีราคาสูงขึ้นเล็กน้อยเพราะความร่วมมือสร้างเสถียรภาพ' },
-          { assetName: 'stockE', change: 1, description: 'หุ้นทุกตัวมีราคาสูงขึ้นเล็กน้อยเพราะความร่วมมือสร้างเสถียรภาพ' },
-          { assetName: 'stockF', change: 1, description: 'ความร่วมมือและเสถียรภาพทางเศรษฐกิจ ที่เพิ่มขึ้นอาจเป็นผลดีต่อการค้าและการลงทุนโดยรวม ซึ่งส่งผลบวกเล็กน้อยต่อเทคโนโลยี' },
-          { assetName: 'stockG', change: -1, description: 'เศรษฐกิจที่มีเสถียรภาพมากขึ้น และ ปัญหาโลกที่ลดลง ทำให้ความจำเป็นในการถือทองคำเป็นสินทรัพย์ปลอดภัยลดลงอย่างมีนัยสำคัญ Gold Futures จะได้รับผลกระทบหนักจากการเทขาย' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'Reduced global uncertainty lowers the attractiveness of gold as a hedge.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Better economic stability positively impacts the real estate market.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Improved global confidence supports overall market sentiment.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Economic stability encourages consumer spending.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Economic stability encourages consumer spending.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Stabilized economy leads to smoother trade and logistics.' },
+          { assetName: 'stockA', change: 1, description: 'Broad market gains as international cooperation fosters a stable investment climate.' },
+          { assetName: 'stockB', change: 1, description: 'Broad market gains as international cooperation fosters a stable investment climate.' },
+          { assetName: 'stockC', change: 1, description: 'Broad market gains as international cooperation fosters a stable investment climate.' },
+          { assetName: 'stockD', change: 1, description: 'Broad market gains as international cooperation fosters a stable investment climate.' },
+          { assetName: 'stockE', change: 1, description: 'Broad market gains as international cooperation fosters a stable investment climate.' },
+          { assetName: 'stockF', change: 1, description: 'Increased stability is a positive driver for global trade and tech investments.' },
+          { assetName: 'stockG', change: -1, description: 'Significant sell-off in Gold Futures as the need for safe-haven assets diminishes.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/Dw6ZVpFn/21.png",
       sentiment: 1,
     },
     {
-      text: 'อินเทอร์เน็ต 5G/6G และโครงข่ายความเร็วสูงขยายตัวทั่วโลก ทำให้ธุรกิจดิจิทัลเติบโตอย่างรวดเร็ว และการสื่อสารไร้พรมแดนเป็นจริง',
+      text: 'Global expansion of 5G/6G and high-speed networks accelerates digital business growth, making borderless communication a reality.',
       results: {
-        description: 'ธุรกิจดิจิทัล เติบโต คริปโตเคอร์เรนซีและหุ้นกลุ่มเทคโนโลยี มีราคาสูงขึ้นบริการส่งพัสดุ มีประสิทธิภาพสูงขึ้น ร้านอาหารและร้านวัตถุดิบมีช่องทางขายออนไลน์เพิ่มขึ้น ที่ดินสำหรับดาต้าเซ็นเตอร์มีมูลค่าเพิ่มขึ้น',
+        description: 'Digital businesses thrive. Tech stocks and Crypto surge. Delivery efficiency improves, and online sales channels expand.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับดาต้าเซ็นเตอร์ หรือศูนย์กระจายสินค้าอีคอมเมิร์ซมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 3, description: 'การใช้งานอินเทอร์เน็ตที่เร็วขึ้น ช่วยหนุนการเติบโตของเทคโนโลยีบล็อกเชนและคริปโตเคอร์เรนซี' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'มีช่องทางการขายออนไลน์เพิ่มขึ้น และระบบการสั่งอาหารดีขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'มีช่องทางการขายออนไลน์เพิ่มขึ้น และระบบโลจิสติกส์ดีขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'การสื่อสารที่ดีขึ้นทำให้การจัดการขนส่งมีประสิทธิภาพและยอดจัดส่งเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มโทรคมนาคมและเทคโนโลยีอินเทอร์เน็ต ได้รับประโยชน์โดยตรง' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มอีคอมเมิร์ซและแพลตฟอร์มออนไลน์ ที่เติบโตจากโครงข่ายที่เร็วขึ้น' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุปกรณ์เครือข่าย ได้รับประโยชน์จากการลงทุนในโครงข่าย' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่เกี่ยวข้องกับแพลตฟอร์มดิจิทัล' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีและซอฟต์แวร์ ที่ได้รับประโยชน์จากการเชื่อมต่อที่เร็วขึ้น' },
-          { assetName: 'stockF', change: 1, description: 'เป็น การลงทุนในโครงสร้างพื้นฐานดิจิทัล โดยตรง ซึ่งเป็นหัวใจสำคัญของการเติบโตของธุรกิจเทคโนโลยีและดิจิทัลทั้งหมด' },
-          { assetName: 'stockG', change: 0, description: 'เป็น ปัจจัยส่งเสริมการเติบโตทางเศรษฐกิจ ไม่ได้สร้างความไม่มั่นคงหรือเงินเฟ้อที่ส่งผลต่อทองคำ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for data centers and e-commerce distribution hubs increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 3, description: 'Faster internet supports the growth and adoption of blockchain technology.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Expansion of online delivery channels and improved ordering systems.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Enhanced online sales opportunities and better supply chain logistics.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Improved communication leads to highly efficient logistics and higher volumes.' },
+          { assetName: 'stockA', change: 1, description: 'Telecommunications and internet tech stocks benefit directly.' },
+          { assetName: 'stockB', change: 1, description: 'E-commerce and online platforms grow with faster connectivity.' },
+          { assetName: 'stockC', change: 1, description: 'Network hardware providers benefit from infrastructure investment.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms integrated with digital platforms see growth.' },
+          { assetName: 'stockE', change: 1, description: 'Software and tech services benefit from seamless global connectivity.' },
+          { assetName: 'stockF', change: 1, description: 'Digital infrastructure is the backbone of tech growth; this boosts the entire sector.' },
+          { assetName: 'stockG', change: 0, description: 'Economic growth driver that doesn\'t trigger the instability required to move gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/d0SV37Lf/22.png",
       sentiment: 1,
     },
     {
-      text: 'หลายพื้นที่ประสบปัญหาขาดแคลนน้ำจืดอย่างหนัก ส่งผลกระทบต่อภาคการเกษตรและอุตสาหกรรมทั่วโลก',
+      text: 'Severe freshwater shortages strike multiple regions, heavily impacting global agriculture and industry.',
       results: {
-        description: 'พืชผลทางการเกษตร ได้รับความเสียหายร้านวัตถุดิบ ขาดแคลน ที่ดิน มีมูลค่าลดลงร้านอาหาร ได้รับผลกระทบหุ้นที่ใช้น้ำมาก มีราคาลดลงทองคำ มีราคาสูงขึ้น',
+        description: 'Crops are damaged, causing grain shortages. Land values drop and restaurants suffer. Water-intensive stocks fall while gold rises.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'เป็นที่หลบภัย ในยามวิกฤตทรัพยากรธรรมชาติ' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ที่ดินที่ขาดแคลนน้ำจืดจะไม่สามารถใช้ทำการเกษตรได้ มูลค่าลดลงอย่างมาก' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นของนักลงทุนและตลาดมีความผันผวนรุนแรง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'วัตถุดิบหายากและแพงขึ้น และน้ำเป็นปัจจัยสำคัญในการดำเนินธุรกิจ' },
-          { assetName: 'ร้านวัตถุดิบ', change: -5, description: 'ผลผลิตทางการเกษตรเสียหายอย่างหนัก วัตถุดิบขาดแคลนและมีราคาสูงขึ้นมาก' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'การผลิตลดลง ทำให้ปริมาณสินค้าที่ต้องจัดส่งลดลง' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากต้นทุนที่สูงขึ้นและการผลิตที่ลดลง' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นกลุ่มการเกษตรและอาหาร ได้รับผลกระทบโดยตรงจากการขาดแคลนน้ำ' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นกลุ่มอุตสาหกรรม ที่ใช้น้ำมากในการผลิตจะได้รับผลกระทบ' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มสาธารณูปโภคอาจได้รับผลกระทบจากข้อจำกัดการใช้น้ำ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นส่วนใหญ่ได้รับผลกระทบ จากต้นทุนที่สูงขึ้นและการผลิตที่ลดลง' },
-          { assetName: 'stockF', change: -1, description: 'อาจมีผลกระทบทางอ้อมต่อ ห่วงโซ่อุปทานการผลิต หรือ ต้นทุนการดำเนินงาน ในบางบริษัท แต่ไม่รุนแรงเท่าภาคเกษตร' },
-          { assetName: 'stockG', change: 1, description: 'ความเสียหายต่อภาคการเกษตรและอุตสาหกรรม ทำให้เกิดความกังวลด้านเศรษฐกิจและอาจนำไปสู่เงินเฟ้อ ทำให้ทองคำเป็นสินทรัพย์ปลอดภัยที่ถูกมองหา' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Gold serves as a safe haven during natural resource crises.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Land without water access loses its agricultural and investment value.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Market volatility increases as resource scarcity worries investors.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Ingredients become scarce and expensive; water costs impact operations.' },
+          { assetName: 'ร้านธัญพืช', change: -5, description: 'Massive agricultural damage leads to severe shortages and price spikes.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Reduced production leads to lower shippable goods volume.' },
+          { assetName: 'stockA', change: -1, description: 'Broad market decline due to rising costs and production halts.' },
+          { assetName: 'stockB', change: -1, description: 'Agriculture and food stocks are directly hit by water scarcity.' },
+          { assetName: 'stockC', change: -1, description: 'Water-intensive manufacturing sectors face operational disruptions.' },
+          { assetName: 'stockD', change: -1, description: 'Utilities may face restrictions and increased costs.' },
+          { assetName: 'stockE', change: -1, description: 'Broad market decline due to rising costs and production halts.' },
+          { assetName: 'stockF', change: -1, description: 'Indirect supply chain impacts for tech, though less severe than agriculture.' },
+          { assetName: 'stockG', change: 1, description: 'Concerns over resource-driven inflation drive investors toward gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/gJCcyfyq/23.png",
       sentiment: -1,
     },
     {
-      text: 'ระบบการศึกษาทั่วโลกปรับปรุงครั้งใหญ่ เน้นทักษะแห่งอนาคต ทำให้คนรุ่นใหม่เก่งขึ้นและสามารถพัฒนาประเทศได้',
+      text: 'Global education undergoes a major overhaul, focusing on future-ready skills, empowering a highly skilled new generation.',
       results: {
-        description: 'บุคลากร มีศักยภาพสูงขึ้นนวัตกรรม เพิ่มขึ้น หุ้นกลุ่มเทคโนโลยีการศึกษา มีราคาสูงขึ้น ที่ดินสำหรับสถานศึกษาอาจมีมูลค่าเพิ่มขึ้น สินทรัพย์อื่น คงที่',
+        description: 'Human capital potential surges. Innovation increases. EdTech stocks rise, and education-related land value grows.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับสถานศึกษาใหม่ หรือศูนย์พัฒนาทักษะอาจมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความก้าวหน้าทางเทคโนโลยีและบุคลากรที่มีคุณภาพหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'กำลังซื้อเพิ่มขึ้น จากบุคลากรที่มีคุณภาพและเศรษฐกิจที่เติบโต' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'กำลังซื้อเพิ่มขึ้น จากบุคลากรที่มีคุณภาพและเศรษฐกิจที่เติบโต' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'การค้าขายคล่องตัว และเศรษฐกิจเติบโต' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีการศึกษา ได้รับประโยชน์โดยตรงจากการปฏิรูป' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นด้านการพัฒนาบุคลากร/ซอฟต์แวร์ฝึกอบรม ที่อาจเติบโต' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มพัฒนาทรัพยากรมนุษย์ หรือธุรกิจที่เกี่ยวข้อง' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจการศึกษา' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มแพลตฟอร์มการเรียนรู้ออนไลน์ ที่มีบทบาทสำคัญในการปฏิรูป' },
-          { assetName: 'stockF', change: 1, description: 'การเน้น ทักษะแห่งอนาคต และ นวัตกรรม โดยตรงต่อหุ้นกลุ่ม เทคโนโลยีการศึกษา (EdTech) และบริษัทที่พัฒนาแพลตฟอร์มการเรียนรู้' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การเปลี่ยนแปลงเชิงโครงสร้างสังคม ที่ไม่ได้ส่งผลกระทบต่อเสถียรภาพเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for new educational institutions or skill centers increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'A more tech-savvy workforce generally supports digital asset markets.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Higher-skilled workforce leads to increased purchasing power.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Higher-skilled workforce leads to increased purchasing power.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Economic expansion and vibrant trade boost delivery demand.' },
+          { assetName: 'stockA', change: 1, description: 'Education technology (EdTech) stocks benefit directly from reform.' },
+          { assetName: 'stockB', change: 1, description: 'Corporate training and development software firms see growth.' },
+          { assetName: 'stockC', change: 1, description: 'Human resource development and related business sectors flourish.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in education ventures see long-term gains.' },
+          { assetName: 'stockE', change: 1, description: 'Online learning platforms play a key role in global skill building.' },
+          { assetName: 'stockF', change: 1, description: 'Focus on future skills and innovation directly benefits the tech sector.' },
+          { assetName: 'stockG', change: 0, description: 'Social structural change that doesn\'t create the instability affecting gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/xTSTXV19/24.png",
       sentiment: 1,
     },
     {
-      text: 'ตลาดคาร์บอนเครดิตเติบโตอย่างรวดเร็ว ธุรกิจต้องซื้อขายสิทธิ์การปล่อยมลพิษ ทำให้บริษัทต้องลดการปล่อยคาร์บอนเพื่อช่วยโลกและประหยัดค่าใช้จ่าย',
+      text: 'The carbon credit market grows rapidly. Businesses must trade emission rights, incentivizing them to reduce their carbon footprint.',
       results: {
-        description: 'ธุรกิจต้อง ลงทุนเพิ่มขึ้นสิ่งแวดล้อม ดีขึ้น หุ้นกลุ่มพลังงานสะอาด มีราคาสูงขึ้นหุ้นกลุ่มอุตสาหกรรมเก่า มีราคาลดลง ที่ดินสำหรับโครงการสิ่งแวดล้อมมีมูลค่าเพิ่มขึ้น',
+        description: 'Businesses invest in sustainability. Clean energy stocks surge. Traditional industrial stocks decline. Eco-project land value rises.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับโครงการพลังงานสะอาดหรือการปลูกป่าเพื่อคาร์บอนเครดิตจะมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความตระหนักด้านสิ่งแวดล้อมอาจส่งผลดีต่อตลาดคริปโตที่เน้นพลังงานสะอาด' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'อาจมีต้นทุนเพิ่มขึ้น จากการปรับตัวเพื่อสิ่งแวดล้อม' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'อาจมีต้นทุนเพิ่มขึ้น จากการปรับตัวเพื่อสิ่งแวดล้อม' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'อาจมีต้นทุนเพิ่มขึ้น จากการปรับตัวเพื่อสิ่งแวดล้อม' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี ที่เกี่ยวข้องกับพลังงานสะอาดหรือการลดคาร์บอน' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต ที่สามารถลดคาร์บอนได้ดี จะมีต้นทุนที่ต่ำลง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มพลังงานสะอาดได้รับประโยชน์โดยตรงจากตลาดคาร์บอนเครดิต' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในโครงการคาร์บอนเครดิต' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นที่เกี่ยวข้องกับสิ่งแวดล้อมหรือบริษัทที่ปรึกษาด้านคาร์บอน' },
-          { assetName: 'stockF', change: 1, description: 'บริษัทเทคโนโลยีบางแห่งอาจได้รับประโยชน์จาก การพัฒนาเทคโนโลยีสีเขียว หรือ โซลูชั่นการลดคาร์บอน' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การเปลี่ยนแปลงเชิงนโยบายและสิ่งแวดล้อม ที่ไม่ส่งผลกระทบโดยตรงต่อทองคำในฐานะสินทรัพย์ปลอดภัย' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for renewable energy or carbon-offset forests gains value.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Green crypto initiatives may gain favor as environmental awareness grows.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'Minor cost increases as businesses adapt to green regulations.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'Minor cost increases as businesses adapt to green regulations.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'Minor cost increases as businesses adapt to green regulations.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks providing clean energy or carbon-reduction solutions benefit.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing firms that successfully lower emissions reduce their costs.' },
+          { assetName: 'stockC', change: 1, description: 'Clean energy stocks benefit directly from carbon credit demand.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms managing carbon credit trading see new revenue.' },
+          { assetName: 'stockE', change: 1, description: 'Environmental consulting and carbon management firms flourish.' },
+          { assetName: 'stockF', change: 1, description: 'Tech companies developing green solutions gain significant market share.' },
+          { assetName: 'stockG', change: 0, description: 'Environmental policy shift doesn\'t impact gold as a safe-haven asset.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/W1NN7mZK/25.png",
       sentiment: 1,
     },
     {
-      text: 'ยารักษาโรคร้ายแรงที่เคยคร่าชีวิตผู้คนถูกค้นพบ ทำให้ผู้คนมีสุขภาพดีขึ้น ลดภาระค่ารักษาพยาบาล',
+      text: 'Cures for previously terminal diseases are discovered, significantly improving global health and reducing medical costs.',
       results: {
-        description: 'สุขภาพของผู้คน ดีขึ้นคุณภาพชีวิต สูงขึ้น หุ้นกลุ่มเวชภัณฑ์และเทคโนโลยีทางการแพทย์ มีราคาสูงขึ้นอย่างมาก ร้านอาหารและร้านวัตถุดิบ ดีขึ้นสินทรัพย์อื่น คงที่',
+        description: 'Quality of life improves. Pharmaceutical and medical tech stocks surge. Consumer spending increases as health burdens ease.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับสถานพยาบาล หรือศูนย์วิจัยทางการแพทย์อาจมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความก้าวหน้าทางวิทยาศาสตร์และการพัฒนาชีวิตช่วยหนุนตลาดโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ผู้คนมีสุขภาพดีขึ้น และมีกำลังซื้อเพิ่มขึ้นจากการประหยัดค่ารักษาพยาบาล' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'ผู้คนมีสุขภาพดีขึ้น และมีกำลังซื้อเพิ่มขึ้นจากการประหยัดค่ารักษาพยาบาล' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'อาจมียอดจัดส่งยา/เวชภัณฑ์หรือสินค้าอุปโภคบริโภคเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีชีวภาพ ได้รับประโยชน์โดยตรงจากการค้นพบ' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มเภสัชกรรม ที่เป็นผู้ผลิตหรือจำหน่ายยาตัวนี้' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นโรงพยาบาลและบริการสุขภาพ ที่ได้รับประโยชน์จากสุขภาพประชากรที่ดีขึ้น' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจสุขภาพ' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มสุขภาพและอุปกรณ์การแพทย์ ที่ได้รับผลกระทบเชิงบวกจากสุขภาพที่ดีขึ้น' },
-          { assetName: 'stockF', change: 1, description: 'การค้นพบนี้ส่งผลให้เกิดการลงทุนและนวัตกรรมมหาศาลใน หุ้นกลุ่มเวชภัณฑ์และเทคโนโลยีทางการแพทย์ ซึ่งเป็นส่วนหนึ่งของเทคโนโลยีชีวภาพ' },
-          { assetName: 'stockG', change: 0, description: 'เป็น ปัจจัยเชิงสุขภาพและสังคม ไม่ได้สร้างความไม่มั่นคงทางเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for medical centers or pharmaceutical research hubs gains value.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Scientific breakthroughs generally bolster overall market optimism.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Healthier population with more disposable income from medical savings.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Healthier population with more disposable income from medical savings.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Increased demand for medical supplies and general consumer goods.' },
+          { assetName: 'stockA', change: 1, description: 'Biotech stocks benefit directly from medical breakthroughs.' },
+          { assetName: 'stockB', change: 1, description: 'Pharmaceutical companies producing the cures see massive gains.' },
+          { assetName: 'stockC', change: 1, description: 'Hospitals and healthcare services benefit from improved population health.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms with health-focused portfolios see strong returns.' },
+          { assetName: 'stockE', change: 1, description: 'Medical equipment and health services see a positive ripple effect.' },
+          { assetName: 'stockF', change: 1, description: 'Major innovation in MedTech and BioTech drives the broader tech sector.' },
+          { assetName: 'stockG', change: 0, description: 'Social and health-positive factor; does not trigger economic instability.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/rFcM8Gfm/26.png",
       sentiment: 1,
     },
     {
-      text: 'ทั่วโลกเร่งใช้พลังงานหมุนเวียน ทำให้ความต้องการพลังงานฟอสซิลลดลงอย่างรวดเร็ว',
+      text: 'The global shift to renewable energy accelerates, leading to a sharp decline in fossil fuel demand.',
       results: {
-        description: 'พลังงานสะอาด รุ่งเรือง ธุรกิจน้ำมัน ซบเซาทองคำ มีราคาสูงขึ้น ที่ดินสำหรับพลังงานหมุนเวียนมีมูลค่าเพิ่มขึ้น',
+        description: 'Clean energy flourishes while the oil industry stagnates. Gold rises due to industrial transition uncertainty.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 4, description: 'ความไม่แน่นอนของอุตสาหกรรมพลังงาน ทำให้ทองคำถูกมองเป็นสินทรัพย์ที่ปลอดภัย' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ที่ดินสำหรับโซลาร์ฟาร์ม/กังหันลมอาจมีมูลค่าเพิ่มขึ้น แต่ที่ดินที่เกี่ยวข้องกับน้ำมันจะลดลง' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความสนใจในเทคโนโลยีสะอาด อาจส่งผลดีต่อคริปโตที่เน้นความยั่งยืน' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่ต้นทุนพลังงานจะเปลี่ยนแปลง' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่ต้นทุนพลังงานจะเปลี่ยนแปลง' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ไม่มีผลกระทบโดยตรง เว้นแต่ต้นทุนพลังงานจะเปลี่ยนแปลง' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นบริษัทน้ำมันและก๊าซธรรมชาติ ได้รับผลกระทบโดยตรงจากการลดการพึ่งพิง' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นบริษัทน้ำมันและก๊าซธรรมชาติ ได้รับผลกระทบโดยตรงจากการลดการพึ่งพิง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มพลังงานหมุนเวียน/พลังงานสะอาดได้รับประโยชน์โดยตรงจากการเปลี่ยนผ่านพลังงาน' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นบริษัทน้ำมันและก๊าซธรรมชาติ ได้รับผลกระทบโดยตรงจากการลดการพึ่งพิง' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นบริษัทน้ำมันและก๊าซธรรมชาติ ได้รับผลกระทบโดยตรงจากการลดการพึ่งพิง' },
-          { assetName: 'stockF', change: 1, description: 'บริษัทเทคโนโลยีที่พัฒนา พลังงานหมุนเวียน หรือ เทคโนโลยีสีเขียว จะได้รับประโยชน์' },
-          { assetName: 'stockG', change: 1, description: 'การเปลี่ยนแปลงครั้งใหญ่ของแหล่งพลังงาน อาจสร้างความไม่แน่นอนในระยะสั้น และความกังวลด้านต้นทุน อาจทำให้ทองคำเป็นที่พึ่งพา' },
+          { assetName: 'ทองคำ', changeLevel: 4, description: 'Energy industry upheaval drives investors toward safe-haven gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Solar/wind farm land value rises; oil-related land value drops.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Increased focus on sustainability favors eco-friendly digital assets.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact unless energy costs shift significantly.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'No direct impact unless energy costs shift significantly.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'No direct impact unless energy costs shift significantly.' },
+          { assetName: 'stockA', change: -1, description: 'Oil and gas stocks suffer from declining global reliance.' },
+          { assetName: 'stockB', change: -1, description: 'Fossil fuel giants face a shrinking market and asset devaluation.' },
+          { assetName: 'stockC', change: 1, description: 'Renewable energy stocks benefit directly from the transition.' },
+          { assetName: 'stockD', change: -1, description: 'Financial firms with heavy oil and gas exposure may see losses.' },
+          { assetName: 'stockE', change: -1, description: 'Oil and gas stocks suffer from declining global reliance.' },
+          { assetName: 'stockF', change: 1, description: 'Tech firms developing green energy or efficiency solutions gain advantage.' },
+          { assetName: 'stockG', change: 1, description: 'Major energy transition creates short-term uncertainty, boosting gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/650wT7Ph/27.png",
       sentiment: 1,
     },
     {
-      text: 'ประชากรทั่วโลกมีอายุยืนยาวขึ้น อัตราการเกิดน้อยลง ทำให้เกิดสังคมสูงวัย ซึ่งส่งผลกระทบต่อแรงงานและการบริโภค',
+      text: 'The global population lives longer as birth rates decline, leading to an aging society that impacts labor and consumption.',
       results: {
-        description: 'แรงงาน ลดลงร้านอาหารและร้านวัตถุดิบ ได้รับผลกระทบหุ้นกลุ่มสุขภาพและบริการผู้สูงอายุ มีราคาสูงขึ้น ที่ดินสำหรับที่พักผู้สูงอายุมีมูลค่าเพิ่มขึ้น สินทรัพย์อื่น คงที่',
+        description: 'Labor force shrinks. Elderly care and health stocks rise. Land for senior living increases in value.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'ที่ดินสำหรับสถานพยาบาลผู้สูงอายุ หรือที่พักสำหรับผู้สูงวัยจะมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง แต่ตลาดโดยรวมอาจซบเซา' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'กำลังซื้อของคนวัยหนุ่มสาวลดลงอาจกระทบยอดขาย' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'กำลังซื้อของคนวัยหนุ่มสาวลดลงอาจกระทบยอดขาย' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ไม่มีผลกระทบโดยตรง แต่การใช้จ่ายโดยรวมอาจลดลง' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีด้านสุขภาพ หรืออุปกรณ์สำหรับผู้สูงอายุ' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นบริการดูแลผู้สูงอายุ ที่ได้รับประโยชน์โดยตรง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นโรงพยาบาล/การแพทย์ ที่รองรับผู้สูงอายุ' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มประกันสุขภาพ หรือบริษัทที่ให้สวัสดิการผู้สูงอายุ' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มค้าปลีกที่ปรับตัวได้ดีกับสินค้าและบริการสำหรับผู้สูงอายุ' },
-          { assetName: 'stockF', change: 1, description: 'บริษัทเทคโนโลยีที่พัฒนา ผลิตภัณฑ์และบริการสำหรับผู้สูงอายุ หรือ ระบบดูแลสุขภาพ จะได้รับประโยชน์' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การเปลี่ยนแปลงเชิงประชากร ที่ไม่ส่งผลกระทบโดยตรงต่อเสถียรภาพเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Land for nursing homes or senior communities increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'No direct impact, though broad market growth might slow.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'Slowing growth in younger demographics may dampen sales.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'Slowing growth in younger demographics may dampen sales.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'No direct impact, though overall spending patterns may shift.' },
+          { assetName: 'stockA', change: 1, description: 'Health tech and medical devices for the elderly see high demand.' },
+          { assetName: 'stockB', change: 1, description: 'Senior care services benefit directly from the demographic shift.' },
+          { assetName: 'stockC', change: 1, description: 'Hospitals and medical centers gain from increased elderly support.' },
+          { assetName: 'stockD', change: 1, description: 'Health insurance and pension management firms see portfolio growth.' },
+          { assetName: 'stockE', change: 1, description: 'Retailers adapting to senior needs and services flourish.' },
+          { assetName: 'stockF', change: 1, description: 'Tech firms focused on healthcare monitoring and senior assistance gain.' },
+          { assetName: 'stockG', change: 0, description: 'Demographic shift that doesn\'t directly impact economic stability.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/VkZ8Bxmr/28.png",
       sentiment: -1,
     },
     {
-      text: 'เทคโนโลยีบล็อกเชนที่รวดเร็วและประหยัดพลังงานถูกนำมาใช้ในหลายอุตสาหกรรม นอกเหนือจากคริปโตเคอร์เรนซี',
+      text: 'Fast and energy-efficient blockchain technology is adopted across multiple industries beyond just cryptocurrency.',
       results: {
-        description: 'ธุรกรรมมีความปลอดภัยและต้นทุนลดลง คริปโตเคอร์เรนซี มีราคาสูงขึ้นอย่างมาก หุ้นที่ใช้เทคโนโลยีนี้ มีราคาสูงขึ้นบริการส่งพัสดุมีระบบจัดการที่ดีขึ้น ทองคำและที่ดิน คงที่',
+        description: 'Transaction security improves and costs drop. Crypto and related tech stocks surge. Logistics efficiency rises.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับศูนย์ข้อมูล หรือธุรกิจที่ใช้บล็อกเชนอาจมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 3, description: 'การพัฒนาบล็อกเชน ทำให้คริปโตเคอร์เรนซีมีประสิทธิภาพและน่าเชื่อถือมากขึ้น' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ระบบจัดการห่วงโซ่อุปทาน หรือการชำระเงินที่มีประสิทธิภาพมากขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'ระบบจัดการห่วงโซ่อุปทาน ที่โปร่งใสและมีประสิทธิภาพมากขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'ระบบติดตามพัสดุและการจัดการโลจิสติกส์มีประสิทธิภาพมากขึ้นด้วยบล็อกเชน' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีบล็อกเชน ที่เป็นผู้พัฒนาหรือให้บริการ' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่นำบล็อกเชนมาใช้ในบริการ' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่นำบล็อกเชนมาใช้ในกระบวนการผลิต' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่นำบล็อกเชนมาใช้ในบริการ' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี/ซอฟต์แวร์ ที่ได้รับประโยชน์จากการใช้บล็อกเชนในธุรกิจ' },
-          { assetName: 'stockF', change: 1, description: 'การพัฒนา บล็อกเชนที่รวดเร็วและประหยัดพลังงาน จะนำไปสู่การใช้งานในหลายอุตสาหกรรม ส่งผลให้หุ้นบริษัทที่ใช้เทคโนโลยีนี้พุ่งสูง' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การพัฒนาเทคโนโลยี ที่ไม่ได้สร้างความไม่มั่นคงทางเศรษฐกิจหรือเงินเฟ้อที่ส่งผลต่อทองคำ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for data centers or blockchain hubs increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 3, description: 'Blockchain breakthroughs make crypto more efficient and credible.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Improved supply chain management and efficient payment systems.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Transparent and efficient supply chain logistics.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Blockchain-based tracking and logistics management improve efficiency.' },
+          { assetName: 'stockA', change: 1, description: 'Blockchain technology developers and service providers benefit.' },
+          { assetName: 'stockB', change: 1, description: 'Financial institutions integrating blockchain for efficiency see gains.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial firms using blockchain for production transparency grow.' },
+          { assetName: 'stockD', change: 1, description: 'Financial institutions integrating blockchain for efficiency see gains.' },
+          { assetName: 'stockE', change: 1, description: 'Software firms providing enterprise blockchain solutions flourish.' },
+          { assetName: 'stockF', change: 1, description: 'Efficient blockchain adoption across industries drives tech stocks higher.' },
+          { assetName: 'stockG', change: 0, description: 'Technological advancement that doesn\'t trigger the instability affecting gold.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/5tZWD8Hf/29.png",
       sentiment: 1,
     },
     {
-      text: 'เทคโนโลยีใหม่ๆ เช่น Hyperloop หรือโดรนขนส่งพัสดุ ได้รับการพัฒนาและนำมาใช้จริงในวงกว้าง',
+      text: 'New technologies such as Hyperloop and delivery drones are developed and widely deployed.',
       results: {
-        description: 'บริการส่งพัสดุ มีปริมาณเพิ่มขึ้นมาก ร้านอาหารและร้านวัตถุดิบ ได้รับประโยชน์ หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้นที่ดินรอบสถานีขนส่งใหม่มีมูลค่าเพิ่มขึ้น',
+        description: 'Delivery volumes surge. Restaurants and grain shops benefit from lower costs. Tech and logistics stocks rise, while land near transport hubs gains value.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อมูลค่าของทองคำ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินรอบสถานี Hyperloopหรือศูนย์กระจายโดรนจะมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง แต่ตลาดเทคโนโลยีอาจคึกคัก' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'การจัดส่งอาหารรวดเร็ว และครอบคลุมมากขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 3, description: 'การขนส่งวัตถุดิบมีประสิทธิภาพและลดต้นทุน' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'เป็นผู้นำหรือผู้ได้รับประโยชน์โดยตรง จากการขนส่งที่รวดเร็วและต้นทุนต่ำ' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี ที่เกี่ยวข้องกับโดรนหรือ Hyperloop' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต อุปกรณ์สำหรับ Hyperloop หรือโดรน' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่ได้รับผลดีจากการขนส่งที่ดีขึ้น' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในบริษัทขนส่งใหม่' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มโลจิสติกส์/ขนส่งได้รับประโยชน์โดยตรงจากการปฏิวัติการขนส่ง' },
-          { assetName: 'stockF', change: 1, description: 'เป็นการลงทุนใน เทคโนโลยีล้ำสมัยด้านโลจิสติกส์ และ การขนส่งอัตโนมัติ ซึ่งเป็นแกนหลักของหุ้นเทคโนโลยี' },
-          { assetName: 'stockG', change: 0, description: 'เป็น การพัฒนาโครงสร้างพื้นฐานและเทคโนโลยี ไม่ได้สร้างความไม่มั่นคงทางเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct impact on the value of gold.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land near Hyperloop stations or drone distribution centers increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 1, description: 'No direct impact, though tech market sentiment remains positive.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Food delivery becomes faster and covers a wider area.' },
+          { assetName: 'ร้านธัญพืช', change: 3, description: 'Raw material transport becomes more efficient with reduced logistics costs.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Direct beneficiaries of faster, lower-cost transportation revolutions.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks related to drone or Hyperloop development see gains.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturing stocks providing hardware for new transport systems rise.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial sectors benefit from significantly improved supply chain speed.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in next-gen logistics companies see growth.' },
+          { assetName: 'stockE', change: 1, description: 'Logistics and transport stocks benefit directly from the revolution.' },
+          { assetName: 'stockF', change: 1, description: 'Investment in autonomous logistics is a core driver for the tech sector.' },
+          { assetName: 'stockG', change: 0, description: 'Infrastructure development that doesn\'t trigger gold-moving economic instability.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/brPcw8HM/30.png",
       sentiment: 1,
     },
     {
-      text: 'ชนชั้นกลางในประเทศเศรษฐกิจเกิดใหม่ในเอเชียเพิ่มขึ้นอย่างรวดเร็ว ทำให้กำลังซื้อในภูมิภาคนี้พุ่งสูงขึ้นอย่างมาก',
+      text: 'The middle class in emerging Asian economies grows rapidly, significantly boosting regional purchasing power.',
       results: {
-        description: 'กำลังซื้อ เพิ่มขึ้นมหาศาลร้านอาหาร, วัตถุดิบ, และบริการส่งพัสดุ มีปริมาณเพิ่มขึ้น หุ้นที่ทำธุรกิจในเอเชีย มีราคาสูงขึ้นที่ดินในเมืองใหญ่ของเอเชียมีมูลค่าเพิ่มขึ้น ทองคำ มีราคาลดลงเล็กน้อย',
+        description: 'Massive increase in consumer spending. Restaurants, grain shops, and delivery services thrive. Asia-focused stocks and urban land values surge.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: -4, description: 'ความเชื่อมั่นในเศรษฐกิจโลกดีขึ้น ทำให้ผู้คนลดการถือสินทรัพย์ปลอดภัย' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ความต้องการอสังหาริมทรัพย์ในเมืองใหญ่ของเอเชียจะเพิ่มขึ้นอย่างมาก' },
-          { assetName: 'คริปโต', changeLevel: 2, description: 'ความคึกคักทางเศรษฐกิจและการลงทุนในเอเชียหนุนตลาด' },
-          { assetName: 'ร้านอาหาร', change: 3, description: 'กำลังซื้อที่เพิ่มขึ้น ทำให้ยอดขายอาหารและเครื่องดื่มพุ่งสูง' },
-          { assetName: 'ร้านวัตถุดิบ', change: 3, description: 'กำลังซื้อที่เพิ่มขึ้น ทำให้ยอดขายวัตถุดิบเพิ่มขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'การค้าขายที่เพิ่มขึ้น ทำให้ปริมาณการจัดส่งสินค้าเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี ที่มีฐานลูกค้าในเอเชียหรือขยายไปเอเชีย' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มสินค้าอุปโภคบริโภค ที่มียอดขายพุ่งในตลาดเอเชีย' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่ขยายธุรกิจไปในตลาดเอเชีย' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ทำธุรกิจในเอเชียหรือมีสินทรัพย์ในภูมิภาค' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มค้าปลีก/บริการ ที่มีสาขาหรือตลาดเป้าหมายในเอเชีย' },
-          { assetName: 'stockF', change: 1, description: 'กำลังซื้อที่เพิ่มขึ้น ในภูมิภาคนี้เปิดโอกาสให้บริษัทเทคโนโลยีขยายตลาดและเพิ่มยอดขาย' },
-          { assetName: 'stockG', change: -1, description: 'เศรษฐกิจที่เติบโต และ กำลังซื้อที่เพิ่มขึ้น ในภูมิภาคบ่งชี้ถึงความมั่นคงทางเศรษฐกิจที่อาจลดความต้องการทองคำในฐานะสินทรัพย์ปลอดภัยลงเล็กน้อย' },
+          { assetName: 'ทองคำ', changeLevel: -4, description: 'Strong global economic confidence reduces the demand for safe-haven assets.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Real estate demand in major Asian cities increases significantly.' },
+          { assetName: 'คริปโต', changeLevel: 2, description: 'Economic vibrancy and increased investment in Asia support the crypto market.' },
+          { assetName: 'ร้านอาหาร', change: 3, description: 'Rising purchasing power leads to a surge in food and beverage sales.' },
+          { assetName: 'ร้านธัญพืช', change: 3, description: 'Increased consumer demand drives higher sales of raw ingredients.' },
+          { assetName: 'บริการส่งพัสดุ', change: 3, description: 'Increased trade volumes lead to higher delivery service demand.' },
+          { assetName: 'stockA', change: 1, description: 'Tech firms with a large or expanding Asian customer base benefit.' },
+          { assetName: 'stockB', change: 1, description: 'Consumer goods companies see record sales in Asian markets.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial sectors expanding into Asia see increased production demand.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms operating in or holding assets in Asia see growth.' },
+          { assetName: 'stockE', change: 1, description: 'Retail and service sectors targeting Asian markets see strong gains.' },
+          { assetName: 'stockF', change: 1, description: 'The expanding Asian market provides massive growth opportunities for tech companies.' },
+          { assetName: 'stockG', change: -1, description: 'Regional economic stability and growth slightly reduce the need for gold hedging.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/cLbp8fBf/31.png",
       sentiment: 1,
     },
     {
-      text: 'การยืนยันการค้นพบสิ่งมีชีวิตนอกโลก ทำให้เกิดความตื่นเต้นระดับโลก ส่งผลกระทบต่อการวิจัยและเทคโนโลยี',
+      text: 'The discovery of extraterrestrial life is confirmed, sparking global excitement and impacting research and technology.',
       results: {
-        description: 'วิทยาศาสตร์และเทคโนโลยี ก้าวหน้าอย่างก้าวกระโดด คริปโตเคอร์เรนซี ได้รับอานิสงส์หุ้นกลุ่มเทคโนโลยีอวกาศและชีวภาพ มีราคาสูงขึ้น สินทรัพย์อื่นไม่ได้รับผลกระทบมากนัก',
+        description: 'Scientific and tech breakthroughs accelerate. Crypto benefits from tech hype. Space and biotech stocks surge.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 1, description: 'ไม่มีผลกระทบโดยตรง ในเชิงเศรษฐกิจ' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินสำหรับศูนย์วิจัยอวกาศ หรือสิ่งมีชีวิตนอกโลกอาจมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 3, description: 'ความสนใจในเทคโนโลยีและนวัตกรรมอาจส่งผลดีต่อคริปโตเคอร์เรนซี' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อธุรกิจอาหาร' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'ไม่มีผลกระทบโดยตรง ต่อธุรกิจวัตถุดิบ' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ไม่มีผลกระทบโดยตรง แต่ปริมาณการส่งข้อมูลอาจเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยีอวกาศ/ดาวเทียม ได้รับเงินลงทุนมหาศาลเพื่อการวิจัย' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มการผลิต ที่ผลิตอุปกรณ์สำหรับการสำรวจอวกาศ' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่ได้รับแรงบันดาลใจจากความก้าวหน้าทางวิทยาศาสตร์' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจอวกาศหรือการวิจัย' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี/นวัตกรรม ที่มีส่วนร่วมในการค้นพบหรือพัฒนาที่เกี่ยวข้อง' },
-          { assetName: 'stockF', change: 1, description: 'ความก้าวหน้าทางวิทยาศาสตร์และเทคโนโลยี ที่ก้าวกระโดดจะกระตุ้นการวิจัยและพัฒนาในหลายสาขา ส่งผลดีต่อหุ้นเทคโนโลยีโดยรวม' },
-          { assetName: 'stockG', change: 0, description: 'เป็น เหตุการณ์เชิงวิทยาศาสตร์ ที่ไม่ส่งผลกระทบโดยตรงต่อเสถียรภาพเศรษฐกิจหรือเงินเฟ้อ' },
+          { assetName: 'ทองคำ', changeLevel: 1, description: 'No direct economic impact on gold value.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land for space research centers or specialized facilities increases in value.' },
+          { assetName: 'คริปโต', changeLevel: 3, description: 'Surge in tech interest and speculative innovation supports crypto markets.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'No direct impact on the food and beverage industry.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'No direct impact on the raw materials business.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'No direct physical impact, though data transmission volumes spike.' },
+          { assetName: 'stockA', change: 1, description: 'Space tech and satellite stocks receive massive research funding.' },
+          { assetName: 'stockB', change: 1, description: 'Manufacturers of space exploration equipment see significant gains.' },
+          { assetName: 'stockC', change: 1, description: 'Industrial sectors are inspired by rapid scientific advancements.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in space ventures and research see growth.' },
+          { assetName: 'stockE', change: 1, description: 'Innovation-driven tech stocks benefit from discovery-related development.' },
+          { assetName: 'stockF', change: 1, description: 'Leap in science and tech stimulates R&D across all tech-related fields.' },
+          { assetName: 'stockG', change: 0, description: 'A scientific event that doesn\'t directly impact global economic stability.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/cLbp8fBf/31.png",
       sentiment: 1,
     },
     {
-      text: 'การเลือกตั้งหรือการเปลี่ยนแปลงผู้นำในประเทศสำคัญ ทำให้เกิดความไม่แน่นอนทางการเมืองและเศรษฐกิจในช่วงสั้นๆ',
+      text: 'Major elections or leadership changes in key nations cause short-term political and economic uncertainty.',
       results: {
-        description: 'ความไม่แน่นอน สูง หุ้น, คริปโตเคอร์เรนซี, และที่ดิน มีราคาลดลง ร้านค้า มียอดขายตกต่ำทองคำ มีราคาสูงขึ้น',
+        description: 'Market uncertainty rises. Stocks, Crypto, and land values dip. Consumer spending slows while gold prices rise.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ความไม่แน่นอนทางการเมือง ทำให้ผู้คนหาที่หลบภัย' },
-          { assetName: 'ที่ดิน', changeLevel: 1, description: 'นโยบายใหม่อาจส่งผลดีหรือร้ายต่ออสังหาริมทรัพย์ ขึ้นอยู่กับทิศทาง' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นของนักลงทุนและถูกมองว่าเป็นสินทรัพย์ที่มีความเสี่ยงสูงในยามที่การเมืองผันผวน' },
-          { assetName: 'ร้านอาหาร', change: 1, description: 'กำลังซื้อของผู้บริโภค อาจชะลอตัวชั่วคราว' },
-          { assetName: 'ร้านวัตถุดิบ', change: 1, description: 'กำลังซื้อของผู้บริโภค อาจชะลอตัวชั่วคราว' },
-          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'ปริมาณการจัดส่งอาจลดลง ชั่วคราวจากความไม่แน่นอน' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นทุกตัวได้รับผลกระทบ จากความไม่แน่นอนของนโยบายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นทุกตัวได้รับผลกระทบ จากความไม่แน่นอนของนโยบายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นทุกตัวได้รับผลกระทบ จากความไม่แน่นอนของนโยบายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นทุกตัวได้รับผลกระทบ จากความไม่แน่นอนของนโยบายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นทุกตัวได้รับผลกระทบ จากความไม่แน่นอนของนโยบายและการลงทุนที่ชะลอตัว' },
-          { assetName: 'stockF', change: -1, description: 'ความไม่แน่นอนทางการเมืองและเศรษฐกิจ ทำให้ตลาดมีความผันผวนสูง นักลงทุนมักถอนเงินออกจากสินทรัพย์เสี่ยงอย่างหุ้นเทคโนโลยี' },
-          { assetName: 'stockG', change: 1, description: 'ความไม่แน่นอนทางการเมืองและเศรษฐกิจ ทำให้ทองคำเป็นสินทรัพย์ปลอดภัยที่ถูกมองหา เพื่อป้องกันความเสี่ยงจากความผันผวนของตลาด' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'Political uncertainty drives investors toward safe-haven assets.' },
+          { assetName: 'ที่ดิน', changeLevel: 1, description: 'Policy shifts create a "wait-and-see" environment for real estate.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Investor confidence drops as crypto is viewed as high-risk during volatility.' },
+          { assetName: 'ร้านอาหาร', change: 1, description: 'Consumer purchasing power may temporarily slow down due to caution.' },
+          { assetName: 'ร้านธัญพืช', change: 1, description: 'Consumer purchasing power may temporarily slow down due to caution.' },
+          { assetName: 'บริการส่งพัสดุ', change: 1, description: 'Delivery volumes may slightly dip due to economic uncertainty.' },
+          { assetName: 'stockA', change: -1, description: 'Broad market decline as policy uncertainty causes investment to stall.' },
+          { assetName: 'stockB', change: -1, description: 'Broad market decline as policy uncertainty causes investment to stall.' },
+          { assetName: 'stockC', change: -1, description: 'Broad market decline as policy uncertainty causes investment to stall.' },
+          { assetName: 'stockD', change: -1, description: 'Broad market decline as policy uncertainty causes investment to stall.' },
+          { assetName: 'stockE', change: -1, description: 'Broad market decline as policy uncertainty causes investment to stall.' },
+          { assetName: 'stockF', change: -1, description: 'High volatility leads investors to pull funds from risky assets like tech stocks.' },
+          { assetName: 'stockG', change: 1, description: 'Gold is sought after as a hedge against market and political fluctuations.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/c4JkMrHh/33.png",
       sentiment: -1,
     },
     {
-      text: 'ภูเขาไฟขนาดใหญ่ปะทุขึ้น ส่งผลกระทบต่อสภาพอากาศโลก การเดินทางทางอากาศ และภาคการเกษตรในวงกว้าง ทำให้โลกมืดมิดชั่วคราว',
+      text: 'A major volcanic eruption impacts global climate, air travel, and agriculture, temporarily darkening parts of the world.',
       results: {
-        description: 'พืชผลทางการเกษตร ได้รับความเสียหายร้านวัตถุดิบ ขาดแคลน ที่ดิน เสียหายอย่างหนัก บริการส่งพัสดุ ติดขัด หุ้น มีราคาลดลงทองคำ มีราคาสูงขึ้น',
+        description: 'Crops are damaged, causing grain shortages. Delivery is disrupted. Markets fall, while gold prices surge as a safe haven.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: 2, description: 'ความไม่แน่นอนสูง และผลกระทบต่อเศรษฐกิจโลก' },
-          { assetName: 'ที่ดิน', changeLevel: -4, description: 'ที่ดินทางการเกษตรเสียหาย และพื้นที่ที่ได้รับผลกระทบจากเถ้าภูเขาไฟจะมีมูลค่าลดลง' },
-          { assetName: 'คริปโต', changeLevel: -4, description: 'ขาดความเชื่อมั่นของนักลงทุนและตลาดมีความผันผวนรุนแรง' },
-          { assetName: 'ร้านอาหาร', change: -4, description: 'วัตถุดิบหายากและแพงขึ้น และการเดินทางติดขัด' },
-          { assetName: 'ร้านวัตถุดิบ', change: -5, description: 'ผลผลิตทางการเกษตรเสียหายอย่างหนัก วัตถุดิบขาดแคลนและมีราคาสูงขึ้นมาก' },
-          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'การเดินทางและขนส่งติดขัด อย่างรุนแรงจากเถ้าภูเขาไฟ' },
-          { assetName: 'stockA', change: -1, description: 'หุ้นกลุ่มการเกษตรและอาหาร ได้รับผลกระทบอย่างหนักจากการขาดแคลนผลผลิต' },
-          { assetName: 'stockB', change: -1, description: 'หุ้นกลุ่มการบินและท่องเที่ยว ได้รับผลกระทบอย่างรุนแรงจากการหยุดชะงัก' },
-          { assetName: 'stockC', change: -1, description: 'หุ้นกลุ่มอุตสาหกรรมได้รับผลกระทบจากการหยุดชะงักของห่วงโซ่อุปทาน' },
-          { assetName: 'stockD', change: -1, description: 'หุ้นกลุ่มการเงินได้รับผลกระทบจากความเสี่ยงด้านสินเชื่อและการชะลอตัวทางเศรษฐกิจ' },
-          { assetName: 'stockE', change: -1, description: 'หุ้นกลุ่มขนส่งและโลจิสติกส์ ได้รับผลกระทบโดยตรงจากการหยุดชะงักของการเดินทาง' },
-          { assetName: 'stockF', change: -1, description: 'อาจมีผลกระทบทางอ้อมต่อ ห่วงโซ่อุปทาน หรือ กำลังซื้อ ในพื้นที่ที่ได้รับผลกระทบ แต่ไม่ได้กระทบโดยตรงกับเทคโนโลยีภาพรวม' },
-          { assetName: 'stockG', change: 1, description: 'ภัยพิบัติขนาดใหญ่ สร้างความไม่แน่นอนและอาจนำไปสู่ภาวะเศรษฐกิจชะลอตัว ทำให้ทองคำเป็นสินทรัพย์ปลอดภัยที่ถูกเลือก' },
+          { assetName: 'ทองคำ', changeLevel: 2, description: 'High uncertainty and global economic impact drive gold demand.' },
+          { assetName: 'ที่ดิน', changeLevel: -4, description: 'Agricultural land damage and ash-affected areas see a sharp drop in value.' },
+          { assetName: 'คริปโต', changeLevel: -4, description: 'Market fear leads to high volatility and a sell-off in risk assets.' },
+          { assetName: 'ร้านอาหาร', change: -4, description: 'Ingredients become rare and expensive; transport disruptions hurt sales.' },
+          { assetName: 'ร้านธัญพืช', change: -5, description: 'Severe crop damage leads to massive raw material shortages and price spikes.' },
+          { assetName: 'บริการส่งพัสดุ', change: -4, description: 'Air travel and logistics are severely hindered by volcanic ash.' },
+          { assetName: 'stockA', change: -1, description: 'Agriculture and food stocks are heavily impacted by production loss.' },
+          { assetName: 'stockB', change: -1, description: 'Aviation and tourism sectors suffer from prolonged disruptions.' },
+          { assetName: 'stockC', change: -1, description: 'Industrial sectors face major supply chain breakdowns.' },
+          { assetName: 'stockD', change: -1, description: 'Financial firms face credit risks and an economic slowdown.' },
+          { assetName: 'stockE', change: -1, description: 'Transport and logistics stocks are directly hit by travel halts.' },
+          { assetName: 'stockF', change: -1, description: 'Indirect supply chain hits and reduced purchasing power in affected zones.' },
+          { assetName: 'stockG', change: 1, description: 'Large-scale disasters lead to safe-haven buying, boosting gold prices.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/dVbWY69N/34.png",
       sentiment: -1,
     },
     {
-      text: 'ความก้าวหน้าครั้งสำคัญในการพัฒนาพลังงานฟิวชั่น ทำให้มีความหวังในการสร้างแหล่งพลังงานสะอาดไม่จำกัด',
+      text: 'A major breakthrough in fusion energy development offers hope for unlimited, clean power.',
       results: {
-        description: 'แหล่งพลังงานสะอาด ต้นทุนลดลงอย่างมหาศาล ร้านค้าและธุรกิจมีต้นทุนถูกลง หุ้นที่เกี่ยวข้อง มีราคาสูงขึ้นที่ดินที่มีแหล่งพลังงานฟิวชั่นมีมูลค่าเพิ่มขึ้น ทองคำ มีราคาลดลง',
+        description: 'Clean energy costs plummet. Business operational costs drop. Tech stocks surge, while gold prices fall due to increased stability.',
         effects: [
-          { assetName: 'ทองคำ', changeLevel: -4, description: 'ความเสี่ยงทางเศรษฐกิจลดลง อย่างมากจากการมีพลังงานราคาถูก' },
-          { assetName: 'ที่ดิน', changeLevel: 2, description: 'ที่ดินใกล้โรงงานพลังงานฟิวชั่น หรือที่ดินที่สามารถใช้ประโยชน์จากพลังงานนี้ได้จะมีมูลค่าเพิ่มขึ้น' },
-          { assetName: 'คริปโต', changeLevel: 3, description: 'นวัตกรรมด้านพลังงานช่วยหนุนตลาดเทคโนโลยีโดยรวม' },
-          { assetName: 'ร้านอาหาร', change: 2, description: 'ต้นทุนค่าพลังงานลดลง อย่างมาก ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'ร้านวัตถุดิบ', change: 2, description: 'ต้นทุนค่าพลังงานลดลง อย่างมาก ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'ต้นทุนค่าพลังงานลดลง อย่างมาก ทำให้กำไรเพิ่มขึ้น' },
-          { assetName: 'stockA', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี ที่เกี่ยวข้องกับการพัฒนาพลังงานฟิวชั่น' },
-          { assetName: 'stockB', change: 1, description: 'เป็นหุ้นกลุ่มอุตสาหกรรม ที่ใช้พลังงานจำนวนมากและได้รับประโยชน์จากต้นทุนที่ลดลง' },
-          { assetName: 'stockC', change: 1, description: 'เป็นหุ้นกลุ่มพลังงานสะอาดที่ได้รับประโยชน์โดยตรงจากการพัฒนาฟิวชั่น' },
-          { assetName: 'stockD', change: 1, description: 'เป็นหุ้นกลุ่มการเงิน ที่ลงทุนในธุรกิจพลังงานแห่งอนาคต' },
-          { assetName: 'stockE', change: 1, description: 'เป็นหุ้นกลุ่มเทคโนโลยี/นวัตกรรม ที่ได้รับผลกระทบเชิงบวกจากการเปลี่ยนแปลงพลังงาน' },
-          { assetName: 'stockF', change: 1, description: 'เป็นการพัฒนา เทคโนโลยีพลังงานสะอาดขั้นสุดยอด ที่จะเปลี่ยนแปลงโลกและสร้างโอกาสมหาศาลให้บริษัทเทคโนโลยีที่เกี่ยวข้อง' },
-          { assetName: 'stockG', change: -1, description: 'แหล่งพลังงานสะอาดไม่จำกัด หมายถึงเสถียรภาพทางพลังงานที่เพิ่มขึ้นอย่างมหาศาล และ ต้นทุนที่ลดลง ซึ่งจะลดความจำเป็นในการป้องกันความเสี่ยงด้วยทองคำ ทำให้ Gold Futures ดิ่งลงอย่างรุนแรง' },
+          { assetName: 'ทองคำ', changeLevel: -4, description: 'Economic risk drops significantly with the prospect of cheap, abundant energy.' },
+          { assetName: 'ที่ดิน', changeLevel: 2, description: 'Land near fusion plants or areas benefiting from cheap power gains value.' },
+          { assetName: 'คริปโต', changeLevel: 3, description: 'Energy breakthroughs support the entire high-tech and crypto mining ecosystem.' },
+          { assetName: 'ร้านอาหาร', change: 2, description: 'Massively reduced energy costs lead to higher profit margins.' },
+          { assetName: 'ร้านธัญพืช', change: 2, description: 'Massively reduced energy costs lead to higher profit margins.' },
+          { assetName: 'บริการส่งพัสดุ', change: 2, description: 'Reduced energy and fuel costs boost profitability across logistics.' },
+          { assetName: 'stockA', change: 1, description: 'Tech stocks involved in fusion energy development see massive gains.' },
+          { assetName: 'stockB', change: 1, description: 'Energy-intensive industrial stocks benefit from lowered overhead.' },
+          { assetName: 'stockC', change: 1, description: 'Clean energy sectors benefit directly from fusion breakthroughs.' },
+          { assetName: 'stockD', change: 1, description: 'Financial firms investing in future energy technologies see high returns.' },
+          { assetName: 'stockE', change: 1, description: 'Innovation-focused tech stocks benefit from the energy transition.' },
+          { assetName: 'stockF', change: 1, description: 'Ultimate clean energy tech will transform the world and create huge tech opportunities.' },
+          { assetName: 'stockG', change: -1, description: 'Unlimited energy means massive stability; the need for gold as a hedge crashes.' },
         ]
       },
       qrCodeLink: "https://i.postimg.cc/bJ83GvWQ/35.png",
@@ -968,7 +994,7 @@ const App = () => {
               newAssets[assetName].change = calculatedChange;
               newAssets[assetName].totalValue = potentialNewValue;
           }
-        } else if (assetName === 'ร้านอาหาร' || assetName === 'ร้านวัตถุดิบ' || assetName === 'บริการส่งพัสดุ') {
+        } else if (assetName === 'ร้านอาหาร' || assetName === 'ร้านธัญพืช' || assetName === 'บริการส่งพัสดุ') {
           newBusinesses[assetName].change = change;
           newBusinesses[assetName].value += change;
         } else { // Handle stocks
@@ -999,7 +1025,7 @@ const App = () => {
     });
     setBusinesses({
       'ร้านอาหาร': { value: 3, change: 0 },
-      'ร้านวัตถุดิบ': { value: 3, change: 0 },
+      'ร้านธัญพืช': { value: 3, change: 0 },
       'บริการส่งพัสดุ': { value: 3, change: 0 },
     });
     setStocks({
@@ -1012,20 +1038,27 @@ const App = () => {
       stockG: { value: 0, change: 0 },
     });
   };
+  
+  const handleGoHome = () => {
+    handleRestart(); // รีเซ็ตค่าเกม
+    setShowWelcomePopup(true); // แสดงหน้าต้อนรับใหม่
+    setWelcomePage(1); // เริ่มหน้าต้อนรับที่หน้าแรก
+  };
 
+  
   const getButtonText = () => {
     if (stage === 'initial') {
-        return 'เริ่มเกม';
+        return 'Start Game';
     } else if (isLoading) {
-        return 'กำลังสุ่มเหตุการณ์';
+        return 'Randomizing...';
     } else if (year === 15 && stage === 'result') {
-        return 'จบเกม';
+        return 'Finish Game';
     } else if (stage === 'scenario') {
-        return 'แสดงผลลัพธ์';
+        return 'Show Results';
     } else if (stage === 'result') {
-        return 'สุ่มสถานการณ์ใหม่';
+        return 'Next Scenario';
     } else if (stage === 'end') {
-        return 'เริ่มเกมใหม่';
+        return 'Restart';
     }
   };
   
@@ -1054,14 +1087,14 @@ const App = () => {
   const renderFinalResult = () => {
     return (
       <div className="final-result-box full-width-panel">
-        <h2 className="scenario-title">สรุปผลเกม</h2>
-        <p className="final-summary-text bold-text">มูลค่าสินทรัพย์สุดท้าย:</p>
+        <h2 className="scenario-title">Game Summary</h2>
+        <p className="final-summary-text bold-text">Final Asset Value:</p>
         <ul className="final-result-list">
           {Object.entries(assets).map(([key, item]) => {
             const assetChange = item.totalValue - 3;
             return (
               <li key={key}>
-                <span className="capitalize">{key}:</span> {item.totalValue} (
+                <span className="capitalize">{labelMap[key] || key}:</span> {item.totalValue}(
                 <span className={getChangeColorClass(assetChange)}>
                   {assetChange > 0 ? '+' : ''}{assetChange}
                 </span>
@@ -1070,13 +1103,13 @@ const App = () => {
             );
           })}
         </ul>
-        <p className="final-summary-text bold-text">ผลรวมการเปลี่ยนแปลงธุรกิจ:</p>
+        <p className="final-summary-text bold-text">Total Business Change:</p>
         <ul className="final-result-list">
           {Object.entries(businesses).map(([key, business]) => {
             const businessChange = business.value - 3;
             return (
               <li key={key}>
-                <span className="capitalize">{key}:</span> (
+                <span className="capitalize">{labelMap[key] || key}:</span> (
                 <span className={getChangeColorClass(businessChange)}>
                   {businessChange > 0 ? '+' : ''}{businessChange}
                 </span>
@@ -1088,6 +1121,12 @@ const App = () => {
       </div>
     );
   };
+  const [showHowToPlay, setShowHowToPlay] = useState(false);
+  useEffect(() => {
+    document.body.style.overflow = (showWelcomePopup || showHowToPlay) ? 'hidden' : 'auto';
+    return () => { document.body.style.overflow = 'auto'; };
+  }, [showWelcomePopup, showHowToPlay]);
+
 
   // Function to get description for a specific asset/business/stock
   const getEffectDescription = (assetName) => {
@@ -1098,44 +1137,44 @@ const App = () => {
   const WelcomePopup = ({ onClose }) => {
     const popupContent = [
       {
-        title: 'ยินดีต้อนรับสู่เกม!',
-        text: 'เกมนี้จำลองการลงทุนในโลกธุรกิจและการเงิน คุณจะได้เผชิญกับสถานการณ์ต่างๆ ในแต่ละปี และดูว่าการลงทุนของคุณจะเติบโตอย่างไร',
+        title: 'Welcome to the Game!',
+        text: 'This game simulates investment in the world of business and finance. You will face various scenarios each year and see how your investments grow over time.',
       },
       {
-        title: 'องค์ความรู้ก่อนเล่น: กรอบแนวคิดการลงทุนที่ยั่งยืนด้วยเศรษฐกิจพอเพียงและคุณธรรม',
-        text: 'การเล่นบอร์ดเกมนี้เป็นมากกว่าแค่การแข่งขันเพื่อทำกำไรสูงสุด แต่เป็นการจำลองสถานการณ์จริงเพื่อให้ผู้เล่นได้ฝึกฝนการตัดสินใจทางการเงินอย่างชาญฉลาด มีเหตุผล และมีคุณธรรมการตัดสินใจในเกมควรอยู่บนพื้นฐานของ หลักความพอประมาณ, ความมีเหตุผล, และการมีภูมิคุ้มกันที่ดีในตัว โดยมี เงื่อนไขความรู้และคุณธรรม เป็นฐานคิดสำคัญดังนี้'
+        title: 'Pre-game Insight: Sustainable Investment through Sufficiency Economy and Morality',
+        text: 'This board game is more than just a race for maximum profit. It is a simulation to practice making smart, rational, and ethical financial decisions. Your choices should be based on the principles of Moderation, Reasonableness, and Self-Immunity, with Knowledge and Morality as the foundation.',
       },
       {
-        title: 'ห่วงที่ 1: ความพอประมาณ ⚖️ ',
-        text: 'การลงทุนอย่างพอประมาณไม่ใช่การปฏิเสธการลงทุน แต่เป็นการลงทุนให้เหมาะสมกับศักยภาพและเป้าหมายของผู้เล่นในเกม เริ่มต้นด้วยการประเมินเงินเริ่มต้น 30 เหรียญอย่างรอบคอบ ควรลงทุนเลือกสินทรัพย์ที่เหมาะสมกับเงินทุนที่มีอยู่เพื่อสร้างความมั่นคงในระยะแรก',
-      },
-        {
-        title: 'ห่วงที่ 2: ความมีเหตุผล 🧠 ',
-        text: 'ก่อนตัดสินใจลงทุนในสินทรัพย์ใด ๆ (เช่น ที่ดิน, ทองคำ, บิตคอยน์ หรือหุ้นอนุพันธ์) ให้ศึกษาข้อมูลของสินทรัพย์เหล่านั้นอย่างละเอียดจากเอกสารที่ให้มา รวมถึงพิจารณาผลกระทบจากการ์ดสถานการณ์ที่สุ่มได้ การตัดสินใจต้องอยู่บนพื้นฐานของการวิเคราะห์ข้อมูล ไม่ใช่การเสี่ยงโชค',
-      },
-        {
-        title: 'ห่วงที่ 3: การมีภูมิคุ้มกันที่ดีในตัว 🛡️',
-        text: 'การลงทุนทุกประเภทมีความเสี่ยง การสร้างภูมิคุ้มกันจะช่วยให้คุณอยู่รอดได้ในสถานการณ์ที่ไม่คาดคิดกระจายความเสี่ยง: อย่าใส่ไข่ทั้งหมดไว้ในตะกร้าใบเดียว การลงทุนในสินทรัพย์หลากหลายประเภทจะช่วยลดความเสี่ยงจากการที่สินทรัพย์ใดสินทรัพย์หนึ่งมีมูลค่าลดลงบริหารความเสี่ยง: การซื้อประกันทรัพย์สิน, ประกันสุขภาพ, หรือประกันอุบัติเหตุในเกมเป็นการเตรียมพร้อมรับมือกับเหตุการณ์ที่ไม่คาดคิด ซึ่งจะช่วยลดผลกระทบทางการเงินได้อย่างมีประสิทธิภาพ',
+        title: 'Pillar 1: Moderation ⚖️',
+        text: 'Moderate investment is not about avoiding investment, but investing appropriately according to your potential and goals. Start by carefully assessing your initial 30 coins. Choose assets that suit your capital to build stability in the early stages.',
       },
       {
-        title: 'คุณธรรม: เงื่อนไขสำคัญที่ทำให้การลงทุนยั่งยืน',
-        text: 'นอกเหนือจากหลักการทั้งสามประการข้างต้นแล้ว คุณธรรม ยังเป็นเงื่อนไขสำคัญที่ช่วยให้การตัดสินใจในเกม และในชีวิตจริง มีความสมบูรณ์และยั่งยืนความซื่อสัตย์สุจริต: การดำเนินธุรกิจหรือการลงทุนอย่างซื่อตรงและโปร่งใส จะทำให้ธุรกิจของคุณเติบโตได้อย่างมั่นคงในระยะยาวความขยันหมั่นเพียร: การศึกษาข้อมูลและวางแผนการลงทุนอย่างสม่ำเสมอเป็นสิ่งจำเป็นเพื่อความสำเร็จความอดทน: การลงทุนไม่ใช่เรื่องของการทำกำไรในชั่วข้ามคืน การรอคอยให้สินทรัพย์เติบโตและอดทนต่อความผันผวนของตลาดเป็นสิ่งสำคัญความรับผิดชอบ: ตระหนักถึงผลกระทบจากการตัดสินใจของคุณ ไม่เพียงแต่ต่อตัวเอง แต่ยังรวมถึงต่อผู้อื่นและสังคมรอบข้าง ได้มีโอกาสช่วยเหลือสังคม'
+        title: 'Pillar 2: Reasonableness 🧠',
+        text: 'Before investing in any asset (such as Land, Gold, Crypto, or Stocks), study the asset information in detail from the provided documents. Consider the impacts of random scenario cards. Decisions must be based on data analysis, not just luck.',
       },
       {
-        title: '1. เข้าใจว่า "การลงทุนคืออะไร?"',
-        text: 'ลองนึกภาพง่ายๆ ว่า การลงทุนคือการเอาเงินไปทำงานแทนเรา แทนที่จะเก็บเงินไว้เฉยๆ เราก็เอาเงินนั้นไปซื้อของบางอย่างที่คาดหวังว่าในอนาคตจะมีราคาแพงขึ้น หรือสามารถสร้างรายได้ให้เราได้ สาเหตุสำคัญที่ต้องลงทุนก็เพราะ "เงินเฟ้อ" ครับ เงินเฟ้อคือปรากฏการณ์ที่ข้าวของเครื่องใช้มีราคาแพงขึ้นเรื่อยๆ ลองนึกภาพว่าเมื่อ 10 ปีก่อน เงิน 100 บาทอาจจะซื้อของได้เต็มถุง แต่ตอนนี้เงิน 100 บาทอาจจะซื้อได้แค่ของไม่กี่อย่าง นั่นหมายความว่า มูลค่าของเงินลดลง การลงทุนจึงเป็นวิธีที่จะทำให้เงินของเรางอกเงยและเติบโตได้ทันกับเงินเฟ้อ หรือมากกว่าเงินเฟ้อ เพื่อรักษามูลค่าของเงินที่เราหามาได้ไม่ให้ลดลงไปตามกาลเวลา'
+        title: 'Pillar 3: Self-Immunity 🛡️',
+        text: 'All investments carry risk. Building immunity helps you survive unexpected situations. Diversify: Don’t put all your eggs in one basket. Risk Management: Purchasing insurance or emergency funds in the game prepares you for unforeseen events and effectively reduces financial impact.',
       },
       {
-        title: '2. ตั้งเป้าหมาย: เราอยากได้อะไรจากการลงทุน?',
-        text: 'ก่อนจะเริ่มลงทุน เราต้องตั้งเป้าหมายให้ชัดเจนก่อนว่าเราอยากได้อะไรจากเงินของเรา เหมือนเวลาจะเดินทาง เราก็ต้องรู้ว่าจะไปที่ไหน เพื่อจะได้เลือกยานพาหนะที่เหมาะสม เช่น การลงทุนเพื่อใช้ในวัยเกษียณ 👵👴 เป้าหมายนี้คือ การสร้างเงินก้อนใหญ่ไว้ใช้ในชีวิตบั้นปลาย โดยที่เราไม่ต้องทำงานอีกต่อไป การลงทุนแบบนี้ต้องใช้เวลานานมากๆ จึงเหมาะกับการลงทุนในสิ่งที่โตขึ้นเรื่อยๆ เช่น ที่ดิน หรือ ทองคำ ที่มีแนวโน้มราคาเพิ่มขึ้นในระยะยาว '
+        title: 'Morality: The Key to Sustainable Investment',
+        text: 'Morality ensures that your decisions remain sustainable. Integrity: Operating businesses or investments transparently leads to long-term stability. Diligence: Consistently studying data and planning is essential for success. Patience: Investment is not about overnight profit; waiting for assets to grow and enduring market volatility is crucial. Responsibility: Realize the impact of your decisions on yourself and society.',
       },
       {
-        title: '3. รู้จักสินทรัพย์แต่ละแบบ: ลงทุนในอะไรได้บ้าง?',
-        text: 'การลงทุนก็เหมือนกับการเลือกเครื่องมือสำหรับทำงาน แต่ละชนิดก็มีจุดเด่นและจุดด้อยต่างกันไป ลองมาทำความรู้จักกับสินทรัพย์ต่างๆ ที่เราสามารถลงทุนได้: เงินฝาก: เหมือนกับการเก็บเงินไว้ในเซฟที่ปลอดภัยที่สุด เงินของเราจะอยู่นิ่งๆ และมีคนคอยดูแลให้ เราจะได้รับดอกเบี้ยเล็กน้อยเป็นผลตอบแทน มีความปลอดภัยสูงที่สุด แต่ผลตอบแทนน้อย และอาจจะสู้เงินเฟ้อได้ไม่เท่าไหร่ ทองคำ: เหมือนการเก็บอัญมณีล้ำค่าไว้ในมือ เป็นสินทรัพย์ที่ทั่วโลกให้การยอมรับ และมักจะมีราคาสูงขึ้นเมื่อเศรษฐกิจทั่วโลกมีความไม่แน่นอน ทำให้คนส่วนใหญ่หันมาซื้อทองคำเพื่อเก็บไว้ แต่ราคาทองคำก็มีความผันผวนได้เช่นกัน ที่ดิน: เหมือนการ เป็นเจ้าของพื้นที่ ที่เราสามารถเอาไปทำอะไรก็ได้ ไม่ว่าจะสร้างบ้าน ปลูกผัก หรือปล่อยเช่า ที่ดินมักจะมีราคาเพิ่มขึ้นในระยะยาว แต่ต้องใช้เงินลงทุนสูง และการขายก็อาจจะใช้เวลานาน',
+        title: '1. Understanding "What is Investment?"',
+        text: 'Imagine that investment is making your money work for you. Instead of just saving, you buy something expecting it to increase in value or generate income in the future. We invest because of "Inflation"—the phenomenon where goods become more expensive over time, reducing the purchasing power of your money.',
       },
       {
-        title: '4. วางแผนการลงทุน: เราจะเล่นเกมนี้ยังไง?',
-        text: 'เมื่อรู้จักสินทรัพย์แล้ว ก็ต้องวางแผนให้ดีเหมือนการวางกลยุทธ์ก่อนเล่นเกม จะได้ไม่พลาด อย่าเอาเงินทั้งหมดไปลงทุนในสิ่งเดียว เพราะถ้าสิ่งนั้นราคาตก เราจะขาดทุนเยอะมาก ลองแบ่งเงินไปลงทุนในหลายๆ อย่าง เช่น เงินฝาก: ปลอดภัยที่สุด เอาไว้ใช้ยามฉุกเฉิน ทองคำ: เก็บไว้เป็นของมีค่า ราคามักจะขึ้นเวลาเศรษฐกิจไม่ดี ที่ดิน: ซื้อไว้เพื่อหวังว่าราคาจะเพิ่มในอนาคต'
+        title: '2. Setting Goals: What do you want from your investment?',
+        text: 'Before you start, you must have clear goals. Just like traveling, you need to know your destination to choose the right vehicle. For example, investing for retirement requires long-term growth assets like Land or Gold, which tend to increase in value over many years.',
+      },
+      {
+        title: '3. Knowing the Assets: What can you invest in?',
+        text: 'Each asset has its strengths and weaknesses. Savings: High safety but low returns. Gold: A "Safe Haven" asset that usually increases in value during global economic uncertainty. Land: Owning physical space that can be developed or rented out; it usually appreciates in the long run but requires high capital and takes time to sell.',
+      },
+      {
+        title: '4. Investment Planning: How to play this game?',
+        text: 'Once you know the assets, strategize well. Do not invest all your money in a single thing. Diversify your funds: keep some in Savings for emergencies, some in Gold for economic downturns, and some in Land for future price appreciation.',
       }
     ];
 
@@ -1153,14 +1192,14 @@ const App = () => {
                         onClick={() => setWelcomePage(prevPage => prevPage + 1)}
                         className="action-button yellow-gradient popup-button"
                     >
-                        ต่อไป
+                        Next
                     </button>
                 ) : (
                     <button
                         onClick={onClose}
                         className="action-button yellow-gradient popup-button"
                     >
-                        เริ่มเกม
+                        Start Game
                     </button>
                 )}
             </div>
@@ -1253,7 +1292,7 @@ const App = () => {
           position: relative;
           overflow: hidden;
 
-          background-image: url('https://i.postimg.cc/MKqWwfqq/Middleground-4x.png'), url('https://i.postimg.cc/52tbYcXr/Background-4x.png');
+          background-image: url('https://img5.pic.in.th/file/secure-sv1/Middleground4x.png'), url('https://img2.pic.in.th/Background4x.png');
           background-position: left bottom, center center;
           background-size: 100% auto, cover;
           background-repeat: no-repeat;
@@ -1502,23 +1541,149 @@ const App = () => {
         .panel.assets-panel {
             min-height: 350px;
         }
+            
+        .home-button-fixed {position: fixed; 
+        bottom: 1.5rem; 
+        left: 1.5rem; 
+        width: auto; 
+        min-width: 140px; 
+        background: rgba(0, 0, 0, 0.4); 
+        backdrop-filter: blur(8px); 
+        color: white; 
+        padding: 0.8rem 1.5rem; 
+        border-radius: 0.75rem; 
+        border: 1px solid rgba(255, 255, 255, 0.2); 
+        font-size: 1rem; 
+        cursor: pointer; 
+        transition: all 0.3s; 
+        z-index: 100; }
+
+        .home-button-fixed:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);}
+        .how-to-button-fixed {
+          position: fixed;
+          bottom: 5.5rem; /* ขยับขึ้นมาจากปุ่ม Home */
+          left: 1.5rem;
+          width: auto;
+          min-width: 140px;
+          background: rgba(0, 0, 0, 0.4);
+          backdrop-filter: blur(8px);
+          color: #fde047; /* สีเหลืองให้เด่น */
+          padding: 0.8rem 1.5rem;
+          border-radius: 0.75rem;
+          border: 1px solid rgba(252, 224, 71, 0.3);
+          font-size: 1rem;
+          cursor: pointer;
+          transition: all 0.3s;
+          z-index: 50;
+        }
+        .how-to-button-fixed:hover, .home-button-fixed:hover {
+          background: rgba(255, 255, 255, 0.1);
+          transform: translateY(-2px);
+        }
+          /* เลเยอร์พื้นหลังสีดำโปร่งแสง */
+        .image-modal-overlay {
+        position: fixed;     /* ให้อยู่กับที่ ไม่เลื่อนตามการ scroll */
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.7); /* สีดำจางๆ */
+        display: flex;
+        justify-content: center; /* จัดกลางแนวนอน */
+        align-items: center;     /* จัดกลางแนวตั้ง */
+        z-index: 9999;          /* ตัวเลขสูงๆ เพื่อให้ทับทุกอย่าง (Foreground/Buttons) */
+        }
+
+        /* กล่องเนื้อหาข้างใน */
+        .image-modal-content {
+        position: relative;
+        width: calc(100vw - 40px);
+        height: auto;
+        max-height: calc(100vh - 40px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        }
+
+        /* รูปภาพวิธีการเล่น */
+        .how-to-image {
+        width: 100%;
+        height: auto;
+        
+        max-height: calc(100vh - 40px);       /* จำกัดความสูงไม่ให้เลยหน้าจอ */
+        object-fit: contain;
+        border-radius: 15px;    /* เพิ่มความสวยงาม */
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* เพิ่มมิติให้เด้งออกมา */
+        }
+
+        .link-button-fixed {
+        position: fixed;
+        bottom: 1.5rem; /* ระดับเดียวกับปุ่ม Home */
+        right: 1.5rem;  /* อยู่ฝั่งขวา */
+        width: auto;
+        min-width: 140px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        color: #ffffff; /* เปลี่ยนเป็นสีเขียวให้ดูต่างจากปุ่มอื่น หรือใช้สีตามใจชอบครับ */
+        padding: 0.8rem 1.5rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(87, 255, 138, 0.3);
+        font-size: 1rem;
+        text-align: center;
+        text-decoration: none; /* ลบเส้นใต้ลิงก์ */
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+
+        .link-button-fixed:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        color: #ffffff;
+        }
+
+        .home-button-fixed, 
+        .how-to-button-fixed, 
+        .link-button-fixed,
+        .action-button,
+        .popup-button {
+            font-family: 'Prompt', sans-serif !important;
+            font-weight: 400; /* หรือ 600 ถ้าต้องการให้ตัวหนาขึ้น */
+          }
+  
         `}
+
       </style>
-      <img src="https://i.postimg.cc/RFrD5Y2h/Artboard-2.png" alt="Foreground" className="foreground-layer" />
+      {showWelcomePopup && <WelcomePopup onClose={() => setShowWelcomePopup(false)} />}
+        <button onClick={handleGoHome} className="home-button-fixed">
+      🏠 Home
+      </button>
+      
+      
+      <img src="https://img2.pic.in.th/Artboard-28d183c9af891618f.png" alt="Foreground" className="foreground-layer" />
+      
       
       {showWelcomePopup && <WelcomePopup onClose={() => setShowWelcomePopup(false)} />}
+        
       
+
       <div className="main-card">
-        <h1 className="main-title">ปีการลงทุนที่: {year}</h1>
+        <h1 className="main-title">Investment Year: {year}</h1>
         <div className="panels-grid">
             {stage !== 'end' ? (
                 <>
+                
                 <div className="scenario-box full-width-panel">
-                    <h2 className="scenario-title">สถานการณ์:</h2>
+                    <h2 className="scenario-title">Scenario:</h2>
                     <div className={`scenario-text ${isLoading ? 'blinking' : ''}`}>
                         {isLoading
-                            ? 'กำลังสุ่มเหตุการณ์'
-                            : (stage === 'initial' ? 'กดปุ่มเพื่อเริ่มเกมและสุ่มสถานการณ์แรก' : (
+                            ? 'Randomizing Scenario...'
+                            : (stage === 'initial' ? 'Press button to start game' : (
                                   <>
                                   <span>{scenario.text}</span>
                                   {stage === 'result' && (
@@ -1531,13 +1696,13 @@ const App = () => {
                     </div>
                 </div>
                 <div className="panel assets-panel">
-                    <h3 className="panel-title">สินทรัพย์</h3>
+                    <h3 className="panel-title">Assets</h3>
                     <ul className="panel-list">
                     {Object.entries(assets).map(([key, item]) => (
                         <li key={key} className="panel-list-item">
                         <div className="asset-item-container">
                             <div className="asset-main-info">
-                                <span className="capitalize">{key}:</span>
+                                <span className="capitalize">{labelMap[key] || key}:</span>
                                 <div className="flex-items-center">
                                     <span>{item.totalValue}</span>
                                     {stage === 'result' && (
@@ -1556,13 +1721,13 @@ const App = () => {
                     </ul>
                 </div>
                 <div className="panel">
-                    <h3 className="panel-title">ธุรกิจ</h3>
+                    <h3 className="panel-title">Business</h3>
                     <ul className="panel-list">
                     {Object.entries(businesses).map(([key, item]) => (
                         <li key={key} className="panel-list-item">
                         <div className="asset-item-container">
                             <div className="asset-main-info">
-                                <span className="capitalize">{key}:</span>
+                                <span className="capitalize">{labelMap[key] || key}:</span>
                                 <div className="flex-items-center">
                                     {stage === 'result' && (
                                     <span className={`panel-item-change ${getChangeColorClass(item.change)}`}>
@@ -1585,13 +1750,13 @@ const App = () => {
                     )}
                 </div>
                 <div className="panel">
-                    <h3 className="panel-title">หุ้น</h3>
+                    <h3 className="panel-title">Stocks</h3>
                     <ul className="panel-list">
                     {Object.entries(stocks).map(([key, item]) => (
                         <li key={key} className="panel-list-item">
                         <div className="asset-item-container">
                             <div className="asset-main-info">
-                                <span className="capitalize">{key}:</span>
+                                <span className="capitalize">{labelMap[key] || key}:</span>
                                 <div className="flex-items-center">
                                     {stage === 'result' && (
                                         <span className={`panel-item-change ${getChangeColorClass(item.change)}`}>
@@ -1619,9 +1784,40 @@ const App = () => {
           disabled={isLoading}
         >
           {getButtonText()}
-        </button>
+        </button> 
+        
+       
+        
+         
+
       </div>
+      {showHowToPlay && (
+        <div className="image-modal-overlay" onClick={() => setShowHowToPlay(false)}>
+          <div className="image-modal-content" onClick={e => setShowHowToPlay(false)}>
+            <img 
+            src="https://img2.pic.in.th/7d498bd1855f0119a283ca2ac5b1e72f.png"  
+            className="how-to-image"
+            />
+            </div>
+            </div>
+          )}
+
+          <button onClick={() => setShowHowToPlay(!showHowToPlay)} className="how-to-button-fixed">
+            📖 How to Play?
+            </button>
+
+            {/* เพิ่มปุ่มใหม่ (ฝั่งขวา) ตรงนี้ */}
+            <a 
+              href="https://nextgen-investors.vercel.app/"  /* ใส่ URL ของคุณที่นี่ */
+         
+              rel="noopener noreferrer"     /* เพื่อความปลอดภัย */
+              className="link-button-fixed"
+            >
+              Go to Landing Page
+            </a>
+      
     </div>
+    
   );
 };
 
