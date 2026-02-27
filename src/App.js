@@ -1795,7 +1795,7 @@ const App = () => {
         <div className="image-modal-overlay" onClick={() => setShowHowToPlay(false)}>
           <div className="image-modal-content" onClick={e => setShowHowToPlay(false)}>
             <img 
-              src="https://img2.pic.in.th/7d498bd1855f0119a283ca2ac5b1e72f.png"  
+              src="https://img2.pic.in.th/-1ea9dbae1aca19a57.png"  
             className="how-to-image"
             />
             </div>
